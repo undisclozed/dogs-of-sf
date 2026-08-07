@@ -1,0 +1,1208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SIL // BRIEF — The Dogs of San Francisco</title>
+<meta name="description" content="82,070 license events. 51,379 dogs. 412 breeds. 13,525 names. A canine census brief on San Francisco's dogs, built from public records." />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🐕</text></svg>" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+<style>
+  /* ===================== TOKENS — DARK SURFACE LADDER ===================== */
+  :root{
+    color-scheme: dark;
+    --bg:      #0a0b0e;   /* page base */
+    --surface: #0d0f13;   /* rails */
+    --panel:   #111419;   /* cards */
+    --panel2:  #161a20;   /* raised */
+    --inset:   #08090b;   /* wells / chart grounds */
+    --line:    #202630;
+    --line2:   #2c333d;
+    --line3:   #3a424d;
+    --dim:     #59626d;
+    --mid:     #869099;
+    --ink:     #c3cad2;   /* mono text */
+    --paper:   #d9d3c6;   /* serif body — warm brief paper */
+    --paper2:  #b7b2a6;
+    --amber:   #ffb000;
+    --amber2:  #ff8a00;
+    --amberdim:#7a5a12;
+    --stamp:   #d94b3a;   /* classification red */
+    --stamp2:  #ff6a58;
+    --green:   #46c98b;
+    --greendim:#2f7d59;
+    --cyan:    #45b6c7;
+    --violet:  #9a7bff;
+    --mono: "IBM Plex Mono", ui-monospace, monospace;
+    --serif: "Newsreader", Georgia, serif;
+  }
+  *{ box-sizing:border-box; -webkit-font-smoothing:antialiased; }
+  html{ scrollbar-color: var(--line2) var(--bg); scroll-behavior:smooth; }
+  html,body{ margin:0; padding:0; }
+  body{
+    width:100%; min-height:100dvh;
+    background-color: var(--bg);
+    background-image:
+      radial-gradient(1100px 620px at 8% -6%, rgba(255,176,0,0.055), transparent 60%),
+      radial-gradient(900px 560px at 100% 0%, rgba(217,75,58,0.05), transparent 55%),
+      radial-gradient(1200px 800px at 50% 120%, rgba(69,182,199,0.035), transparent 60%),
+      linear-gradient(180deg,#0a0b0e 0%, #08090b 100%);
+    color: var(--ink);
+    font-family: var(--mono);
+    font-size:13px;
+    line-height:1.5;
+  }
+  ::selection{ background: var(--amber); color:#0a0b0e; }
+  a{ color:inherit; text-decoration:none; }
+
+  /* scan + grain overlays */
+  .scan::before{
+    content:""; position:fixed; inset:0; pointer-events:none; z-index:60;
+    background: repeating-linear-gradient(0deg, rgba(255,255,255,0.014) 0px, rgba(255,255,255,0.014) 1px, transparent 1px, transparent 3px);
+    mix-blend-mode:overlay;
+  }
+  .scan::after{
+    content:""; position:fixed; inset:0; pointer-events:none; z-index:59; opacity:.04;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .vignette{ position:fixed; inset:0; pointer-events:none; z-index:58; box-shadow: inset 0 0 260px 60px rgba(0,0,0,0.6); }
+
+  /* scrollbars */
+  ::-webkit-scrollbar{ width:10px; height:10px; }
+  ::-webkit-scrollbar-track{ background: var(--inset); }
+  ::-webkit-scrollbar-thumb{ background: var(--line2); border:2px solid var(--inset); }
+  ::-webkit-scrollbar-thumb:hover{ background: var(--line3); }
+
+  .mono{ font-family:var(--mono); }
+  .serif{ font-family:var(--serif); }
+  .tnum{ font-variant-numeric: tabular-nums; }
+
+  /* ===================== STATUS BAR ===================== */
+  .statusbar{
+    position:sticky; top:0; z-index:50;
+    background: var(--surface); border-bottom:1px solid var(--line);
+    height:34px; display:flex; align-items:center; gap:16px;
+    padding:0 14px; font-size:11px; letter-spacing:.06em; overflow:hidden;
+  }
+  .status-l{ display:flex; align-items:center; gap:9px; color:var(--amber); font-weight:600; }
+  .status-l .dot{ width:6px;height:6px;border-radius:50%;background:var(--green); box-shadow:0 0 8px var(--green); }
+  .purpose{
+    flex:1; min-width:0; text-align:center;
+    color:var(--mid); letter-spacing:.03em; text-transform:none;
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  }
+  .purpose b{ color:var(--paper2); font-weight:500; }
+  .status-r{ display:flex; align-items:center; gap:14px; color:var(--dim); }
+  .status-r .k{ color:var(--mid); }
+
+  /* ===================== BOTTOM DATA TICKER — optional, default off ===================== */
+  .tickerbar{
+    position:fixed; left:0; right:0; bottom:0; z-index:48;
+    height:30px; background:var(--surface); border-top:1px solid var(--line);
+    display:none; align-items:center; gap:14px; padding:0 12px;
+    font-size:11px; letter-spacing:.06em;
+  }
+  body.ticker-on .tickerbar{ display:flex; }
+  body.ticker-on{ padding-bottom:30px; }
+  .tk-lab{ display:flex; align-items:center; gap:8px; color:var(--amber); font-weight:600; font-size:9.5px; letter-spacing:.18em; flex:none; }
+  .tk-lab .dot{ width:5px;height:5px;border-radius:50%;background:var(--green); box-shadow:0 0 8px var(--green); }
+  .tk-hide{
+    flex:none; font-family:var(--mono); font-size:9px; letter-spacing:.16em;
+    color:var(--dim); background:transparent; border:1px solid var(--line2);
+    padding:3px 8px; cursor:pointer; transition: color .14s, border-color .14s;
+  }
+  .tk-hide:hover{ color:var(--amber); border-color:var(--amberdim); }
+  .ticker-wrap{ flex:1; overflow:hidden; position:relative; height:100%; display:flex; align-items:center; -webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent); mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent); }
+  .ticker{ display:inline-flex; gap:34px; white-space:nowrap; color:var(--dim); animation: tick 42s linear infinite; }
+  .ticker b{ color:var(--mid); font-weight:500; }
+  .ticker .up{ color:var(--green); } .ticker .dn{ color:var(--stamp2); }
+  @keyframes tick{ from{ transform:translateX(0);} to{ transform:translateX(-50%);} }
+
+  /* ===================== SHELL — FULL WIDTH 3-COLUMN ===================== */
+  .shell{
+    width:100%;
+    display:grid;
+    grid-template-columns: 306px minmax(0,1fr) 348px;
+    align-items:start;
+  }
+  .rail{ position:sticky; align-self:start; max-height: calc(100dvh - 34px); overflow-y:auto; }
+  .rail-left{ top:34px; background: var(--surface); border-right:1px solid var(--line); }
+  .rail-right{ top:34px; background: var(--surface); border-left:1px solid var(--line); }
+  body.ticker-on .rail{ max-height: calc(100dvh - 64px); }
+  .rail::-webkit-scrollbar{ width:7px; }
+
+  /* ===================== LEFT RAIL — CONTENTS + CONTROLS ===================== */
+  .railhead{ padding:14px 16px 12px; border-bottom:1px solid var(--line); }
+  .brand{ display:flex; align-items:center; gap:9px; }
+  .brand svg{ flex:none; }
+  .brand .bt{ font-size:12px; font-weight:600; letter-spacing:.16em; color:var(--amber); }
+  .brand .bs{ font-size:9px; letter-spacing:.24em; color:var(--dim); }
+  .reflabel{ margin-top:12px; font-size:9px; letter-spacing:.24em; color:var(--dim); }
+  .refno{ font-size:15px; font-weight:600; letter-spacing:.12em; color:var(--paper); margin-top:2px; }
+
+  .metablock{ padding:12px 16px; border-bottom:1px solid var(--line); display:grid; gap:6px; }
+  .metarow{ display:flex; justify-content:space-between; font-size:10.5px; }
+  .metarow .k{ color:var(--dim); letter-spacing:.1em; } .metarow .v{ color:var(--paper2); }
+
+  .toclabel{ padding:12px 16px 6px; font-size:9.5px; letter-spacing:.26em; color:var(--dim); display:flex; justify-content:space-between; }
+  .toc{ padding:0 8px 10px; }
+  .toc a{
+    display:flex; align-items:baseline; gap:9px; padding:6px 8px; border-left:2px solid transparent;
+    font-size:11.5px; color:var(--mid); transition: color .14s, border-color .14s, background .14s;
+    border-radius:0 3px 3px 0;
+  }
+  .toc a .idx{ font-size:9.5px; color:var(--dim); width:20px; flex:none; letter-spacing:.08em; }
+  .toc a:hover{ color:var(--paper); background: rgba(255,255,255,.02); }
+  .toc a.active{ color:var(--amber); border-left-color:var(--amber); background: rgba(255,176,0,.06); }
+  .toc a.active .idx{ color:var(--amber); }
+
+  .ctrlblock{ padding:12px 16px 18px; border-top:1px solid var(--line); display:grid; gap:9px; }
+  .ctrl-lab{ font-size:9.5px; letter-spacing:.24em; color:var(--dim); }
+  .btn{
+    width:100%; text-align:left; font-family:var(--mono); font-size:11px; letter-spacing:.08em;
+    color:var(--mid); background: var(--panel); border:1px solid var(--line2);
+    padding:8px 10px; cursor:pointer; display:flex; align-items:center; gap:9px;
+    transition: color .14s, border-color .14s, background .14s;
+  }
+  .btn:hover{ color:var(--amber); border-color:var(--amberdim); }
+  .btn .ic{ width:14px; height:14px; flex:none; }
+  .btn.on{ color:var(--amber); border-color:var(--amber); background: rgba(255,176,0,.07); }
+  .btn.danger:hover{ color:var(--stamp2); border-color:var(--stamp); }
+
+  /* ===================== BODY / BRIEF ===================== */
+  .brief{ min-width:0; padding: 0 clamp(20px, 3vw, 64px); }
+  .masthead{ padding: 34px 0 22px; border-bottom:1px solid var(--line2); position:relative; }
+  .eyebrow{ font-size:10px; letter-spacing:.32em; color:var(--dim); text-transform:uppercase; }
+  .eyebrow b{ color:var(--stamp2); font-weight:600; }
+  h1.title{
+    font-family:var(--serif); font-weight:500; color:var(--paper);
+    font-size: clamp(30px, 4vw, 56px); line-height:1.02; letter-spacing:-.01em;
+    margin:12px 0 0; max-width: 22ch;
+  }
+  h1.title em{ font-style:italic; color:var(--amber); }
+  .dek{ font-family:var(--serif); font-size: clamp(15px,1.35vw,19px); color:var(--paper2); margin-top:14px; max-width:76ch; line-height:1.5; }
+  .mast-meta{ display:flex; flex-wrap:wrap; gap:8px 26px; margin-top:20px; font-size:10.5px; color:var(--dim); letter-spacing:.06em; }
+  .mast-meta .v{ color:var(--mid); }
+  .mast-stamp{
+    position:absolute; top:26px; right:0; transform: rotate(6deg);
+    border:1.5px solid var(--stamp); color:var(--stamp2);
+    font-size:11px; font-weight:600; letter-spacing:.2em; padding:7px 14px;
+    box-shadow: inset 0 0 0 3px rgba(217,75,58,.12), 0 0 26px -8px rgba(217,75,58,.5);
+    text-align:center; line-height:1.35;
+  }
+  .mast-stamp small{ display:block; font-size:8.5px; letter-spacing:.24em; color:var(--stamp); font-weight:400; }
+
+  section.sec{ padding: 30px 0; border-bottom:1px solid var(--line); scroll-margin-top:48px; }
+  .sec-h{ display:flex; align-items:baseline; gap:14px; margin-bottom:16px; }
+  .sec-n{ font-size:11px; color:var(--amber); letter-spacing:.18em; font-weight:600; }
+  .sec-t{ font-family:var(--serif); font-size: clamp(20px,2vw,27px); color:var(--paper); font-weight:500; line-height:1.1; }
+  .sec-rule{ flex:1; height:1px; background: linear-gradient(90deg, var(--line2), transparent); align-self:center; }
+
+  /* editorial two-column: prose + figure, fills wide screens */
+  .twocol{ display:grid; grid-template-columns: minmax(0, 1fr); gap: 26px; }
+  @media(min-width:1150px){ .twocol{ grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 40px; } }
+  @media(min-width:1750px){ .twocol{ grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 56px; } }
+
+  .prose p{ font-family:var(--serif); font-size:16px; line-height:1.62; color:var(--paper); margin:0 0 14px; max-width:70ch; }
+  .prose p.lead::first-letter{
+    font-size:52px; float:left; line-height:.82; padding:4px 10px 0 0; color:var(--amber);
+    font-family:var(--serif); font-weight:500;
+  }
+  .prose sup{ color:var(--cyan); font-size:.62em; font-family:var(--mono); font-weight:500; padding-left:1px; cursor:default; }
+  .prose b{ color:var(--paper); font-weight:500; }
+  .prose .amb{ color:var(--amber); font-style:italic; }
+
+  .pullquote{
+    border-left:3px solid var(--amber); background: linear-gradient(90deg, rgba(255,176,0,.05), transparent);
+    padding:14px 18px; margin:20px 0; max-width:66ch;
+  }
+  .pullquote .q{ font-family:var(--serif); font-style:italic; font-size:18px; color:var(--paper); line-height:1.42; }
+  .pullquote .a{ font-family:var(--mono); font-size:10px; letter-spacing:.16em; color:var(--dim); margin-top:8px; text-transform:uppercase; }
+
+  .tryhint{ font-size:10px; color:var(--dim); letter-spacing:.08em; margin-top:6px; max-width:70ch; }
+  .tryhint b{ color:var(--amber); font-weight:600; letter-spacing:.16em; }
+  .tryhint .rd{ color:var(--mid); }
+
+  /* panels / figures */
+  .fig{ position:relative; background: linear-gradient(180deg, var(--panel2), var(--panel)); border:1px solid var(--line); }
+  .fig::before{ content:""; position:absolute; inset:0 0 auto 0; height:1px; background: linear-gradient(90deg, transparent, rgba(255,176,0,.4), transparent); opacity:.6; }
+  .corner{ position:absolute; width:9px; height:9px; border-color:var(--line3); z-index:2; }
+  .corner.tl{ top:-1px; left:-1px; border-top:1px solid; border-left:1px solid; }
+  .corner.tr{ top:-1px; right:-1px; border-top:1px solid; border-right:1px solid; }
+  .corner.bl{ bottom:-1px; left:-1px; border-bottom:1px solid; border-left:1px solid; }
+  .corner.br{ bottom:-1px; right:-1px; border-bottom:1px solid; border-right:1px solid; }
+  .fig-h{ display:flex; align-items:center; justify-content:space-between; padding:11px 14px; border-bottom:1px solid var(--line); gap:10px; flex-wrap:wrap; }
+  .fig-h .ft{ font-size:10.5px; letter-spacing:.14em; color:var(--mid); text-transform:uppercase; }
+  .fig-h .ft b{ color:var(--amber); font-weight:600; }
+  .fig-h .fu{ font-size:9.5px; color:var(--dim); letter-spacing:.1em; }
+  .fig-b{ padding:16px 14px; }
+  .fig-cap{ padding:9px 14px; border-top:1px solid var(--line); font-size:10px; color:var(--dim); letter-spacing:.04em; line-height:1.5; }
+  .fig-cap b{ color:var(--mid); font-weight:500; }
+
+  /* seg toggle */
+  .segtog{ display:inline-flex; border:1px solid var(--line2); background:var(--inset); }
+  .segtog button{
+    font-family:var(--mono); font-size:10px; letter-spacing:.1em; color:var(--dim);
+    background:transparent; border:0; padding:5px 10px; cursor:pointer; transition: color .14s, background .14s;
+  }
+  .segtog button:hover{ color:var(--mid); }
+  .segtog button.active{ background:var(--amber); color:#0a0b0e; font-weight:600; }
+
+  /* stat callouts */
+  .callouts{ display:grid; grid-template-columns: repeat(2,1fr); gap:1px; background:var(--line); border:1px solid var(--line); }
+  @media(min-width:640px){ .callouts{ grid-template-columns: repeat(4,1fr); } }
+  .callout{ background: var(--panel); padding:16px 14px; position:relative; }
+  .callout .cl{ font-size:9px; letter-spacing:.2em; color:var(--dim); text-transform:uppercase; }
+  .callout .cv{ font-family:var(--mono); font-weight:600; font-size:30px; line-height:1; margin-top:9px; letter-spacing:-.01em; }
+  .callout .cs{ font-size:10px; color:var(--dim); margin-top:8px; letter-spacing:.04em; }
+  .callout .cs .up{ color:var(--green); } .callout .cs .dn{ color:var(--stamp2); }
+  .callout .tick{ position:absolute; top:14px; right:14px; width:5px; height:5px; border-radius:50%; }
+
+  /* horizontal bar chart */
+  .barrow{ display:grid; grid-template-columns: 190px 1fr 92px; align-items:center; gap:12px; padding:7px 0; }
+  .barrow .bl{ font-size:11.5px; color:var(--paper2); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .barrow .bl .sub{ color:var(--dim); font-size:9.5px; letter-spacing:.06em; }
+  .bartrack{ height:15px; background: var(--inset); border:1px solid var(--line); position:relative; overflow:hidden; }
+  .barfill{ position:absolute; inset:0 auto 0 0; width:0; background: linear-gradient(90deg, var(--amber2), var(--amber)); box-shadow: 0 0 12px -2px rgba(255,176,0,.5); transition: width 1.05s cubic-bezier(.16,1,.3,1); }
+  .barfill.cyan{ background: linear-gradient(90deg, #2c7f8c, var(--cyan)); box-shadow:0 0 12px -2px rgba(69,182,199,.5); }
+  .barval{ font-family:var(--mono); font-size:12px; color:var(--paper); text-align:right; font-variant-numeric:tabular-nums; }
+  .barval .u{ color:var(--dim); font-size:9.5px; }
+
+  /* census funnel bars */
+  .funnel{ display:grid; gap:11px; }
+  .fn{ position:relative; }
+  .fn-h{ display:flex; justify-content:space-between; align-items:baseline; margin-bottom:5px; }
+  .fn-h .fk{ font-size:10.5px; letter-spacing:.14em; color:var(--mid); }
+  .fn-h .fk b{ color:var(--paper); }
+  .fn-h .fv{ font-family:var(--mono); font-size:16px; font-weight:600; }
+  .fn-track{ height:26px; background: var(--inset); border:1px solid var(--line); position:relative; overflow:hidden; }
+  .fn-fill{ position:absolute; inset:0 auto 0 0; width:0; transition: width 1.15s cubic-bezier(.16,1,.3,1); }
+  .fn-fill .sh{ position:absolute; inset:0; opacity:.15; background:repeating-linear-gradient(90deg, #000 0 2px, transparent 2px 9px); }
+  .fn-note{ font-size:9.5px; color:var(--dim); margin-top:3px; letter-spacing:.03em; }
+
+  /* redaction */
+  .redact{
+    position:relative; display:inline-block; min-width:44px; color:transparent; border-radius:1px; cursor:pointer;
+    background-image: repeating-linear-gradient(90deg,#0b0d0e 0 6px,#0f1215 6px 12px);
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,.06); user-select:none; vertical-align:baseline;
+    padding:0 5px; transition: background .18s, color .18s, box-shadow .18s;
+  }
+  .redact::after{ content:"█ REDACTED"; position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+    font-family:var(--mono); font-size:8.5px; letter-spacing:.14em; color:#39413f; white-space:nowrap; }
+  .redact.revealed{ color:var(--amber); background-image:none; background: rgba(255,176,0,.1); box-shadow: inset 0 0 0 1px rgba(255,176,0,.35); text-shadow:0 0 8px rgba(255,176,0,.4); }
+  .redact.revealed::after{ display:none; }
+
+  /* geo mini */
+  .geohead{ font-size:10px; letter-spacing:.18em; color:var(--dim); margin-bottom:10px; }
+
+  /* coat swatches + name chips */
+  .sw{ display:inline-block; width:10px; height:10px; border:1px solid var(--line3); margin-right:7px; vertical-align:-1px; border-radius:1px; }
+  .chipwrap{ display:flex; flex-wrap:wrap; gap:6px; }
+  .chip{ border:1px solid var(--line2); background:var(--inset); padding:4px 9px; font-size:10.5px; color:var(--paper2); font-family:var(--mono); }
+  .chip b{ color:var(--amber); font-weight:600; }
+  .theme-lab{ font-size:9.5px; letter-spacing:.2em; color:var(--dim); margin:13px 0 7px; text-transform:uppercase; }
+  .theme-lab:first-child{ margin-top:0; }
+
+  /* ===================== RIGHT RAIL — MARGINALIA ===================== */
+  .mg{ padding:14px 16px; border-bottom:1px solid var(--line); }
+  .mg-lab{ font-size:9.5px; letter-spacing:.24em; color:var(--dim); display:flex; align-items:center; gap:8px; margin-bottom:11px; }
+  .mg-lab::after{ content:""; flex:1; height:1px; background:var(--line); }
+
+  .figreg a{ display:grid; grid-template-columns: 44px 1fr; gap:10px; padding:7px 0; border-bottom:1px dashed var(--line); align-items:baseline; }
+  .figreg a:last-child{ border-bottom:0; }
+  .figreg .fn{ font-size:10px; color:var(--amber); letter-spacing:.08em; }
+  .figreg .ft{ font-size:11px; color:var(--mid); line-height:1.35; transition: color .14s; }
+  .figreg a:hover .ft{ color:var(--paper); }
+
+  .sources{ display:grid; gap:9px; }
+  .source{ display:grid; grid-template-columns: 22px 1fr; gap:8px; font-size:10.5px; line-height:1.4; }
+  .source .sn{ color:var(--cyan); }
+  .source .sd{ color:var(--mid); }
+  .source .sd .meta{ color:var(--dim); font-size:9.5px; letter-spacing:.04em; }
+  .source .sd .ok{ color:var(--green); }
+  .source .sd .par{ color:var(--amber); }
+
+  .stampgrid{ display:grid; gap:9px; }
+  .stampchip{ border:1px solid var(--line2); padding:8px 10px; display:flex; justify-content:space-between; align-items:center; font-size:10px; letter-spacing:.1em; }
+  .stampchip .k{ color:var(--dim); } .stampchip .v{ color:var(--paper2); }
+
+  .analyst{ font-family:var(--serif); font-size:13.5px; color:var(--paper2); line-height:1.55; font-style:italic; }
+  .analyst .sig{ font-family:var(--mono); font-style:normal; font-size:10px; letter-spacing:.14em; color:var(--dim); margin-top:9px; display:block; }
+
+  /* footer */
+  .foot{
+    grid-column: 1 / -1; border-top:1px solid var(--line2);
+    padding:16px clamp(20px,3vw,64px); display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px;
+    font-size:10px; color:var(--dim); letter-spacing:.08em; background:var(--surface);
+  }
+  .foot .v{ color:var(--mid); }
+  .foot a{ color:var(--mid); border-bottom:1px dotted var(--line3); }
+  .foot a:hover{ color:var(--amber); }
+
+  /* ===================== RESPONSIVE ===================== */
+  @media(max-width:1320px){
+    .shell{ grid-template-columns: 270px minmax(0,1fr); }
+    .rail-right{ display:none; }
+  }
+  @media(max-width:920px){
+    .shell{ grid-template-columns: 1fr; }
+    .rail-left{ position:static; max-height:none; border-right:0; border-bottom:1px solid var(--line); }
+    .mast-stamp{ position:static; display:inline-block; transform:none; margin-top:18px; }
+    .barrow{ grid-template-columns: 120px 1fr 76px; }
+  }
+
+  /* ===================== PRINT / EXPORT ===================== */
+  body.export .redact{ color:var(--amber)!important; background:rgba(255,176,0,.1)!important; box-shadow: inset 0 0 0 1px rgba(255,176,0,.35)!important; }
+  body.export .redact::after{ display:none!important; }
+  @media print{
+    .statusbar,.rail-left,.rail-right,.mast-stamp{ position:static; }
+    .rail-right{ display:none; }
+    .tickerbar{ display:none!important; }
+    body{ background:#fff; color:#111; padding-bottom:0!important; }
+    .scan::before,.scan::after,.vignette{ display:none; }
+    .shell{ grid-template-columns:1fr; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration:.001ms!important; animation-iteration-count:1!important; transition-duration:.001ms!important; }
+    .ticker{ animation:none; }
+  }
+</style>
+</head>
+<body class="scan">
+<div class="vignette"></div>
+
+<!-- ===== STATUS BAR ===== -->
+<div class="statusbar mono">
+  <div class="status-l"><span class="dot"></span> SIL//BRIEF</div>
+  <div class="purpose">One brief answers one question for dog people and data people: <b>who are the dogs of San Francisco — how many, what are they named, and where do they live.</b></div>
+  <div class="status-r">
+    <span><span class="k">DESK</span> K9-CENSUS</span>
+    <span><span class="k">SNAP</span> <span id="snap">2026-08-07</span></span>
+    <span><span class="k">UTC</span> <span id="clock" class="tnum">--:--:--</span></span>
+    <span style="color:var(--green)">●</span>
+  </div>
+</div>
+
+<!-- ===== FULL-WIDTH 3-COLUMN SHELL ===== -->
+<div class="shell">
+
+  <!-- ============ LEFT RAIL — CONTENTS / CONTROLS ============ -->
+  <nav class="rail rail-left">
+    <div class="railhead">
+      <div class="brand">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+          <path d="M12 2 3 7v10l9 5 9-5V7l-9-5Z" stroke="#ffb000" stroke-width="1.3"/>
+          <path d="M12 7v10M7.5 9.5 16.5 14.5M16.5 9.5 7.5 14.5" stroke="#ffb000" stroke-width="1" opacity=".65"/>
+        </svg>
+        <div>
+          <div class="bt">SOCIAL INTELLIGENCE LABS</div>
+          <div class="bs">CANINE CENSUS · ALT-DATA DESK</div>
+        </div>
+      </div>
+      <div class="reflabel">BRIEF REF</div>
+      <div class="refno mono">SIL-K9-26·0807</div>
+    </div>
+
+    <div class="metablock mono">
+      <div class="metarow"><span class="k">ISSUED</span><span class="v">2026-08-07</span></div>
+      <div class="metarow"><span class="k">SUBJECT</span><span class="v">DOGS · ALL OF THEM</span></div>
+      <div class="metarow"><span class="k">COVERAGE</span><span class="v">SF · 26 ZIP ZONES</span></div>
+      <div class="metarow"><span class="k">HORIZON</span><span class="v">2017 → 2026 YTD</span></div>
+      <div class="metarow"><span class="k">DOGS ON FILE</span><span class="v tnum">51,379</span></div>
+      <div class="metarow"><span class="k">GOOD DOGS</span><span class="v tnum" style="color:var(--green)">51,379 / 51,379</span></div>
+    </div>
+
+    <div class="toclabel"><span>// CONTENTS</span><span class="mono" style="color:var(--dim)">08</span></div>
+    <div class="toc" id="toc">
+      <a href="#s1" data-t="s1"><span class="idx">01</span> Executive Summary</a>
+      <a href="#s2" data-t="s2"><span class="idx">02</span> The Census &amp; the Undercount</a>
+      <a href="#s3" data-t="s3"><span class="idx">03</span> The Name Market</a>
+      <a href="#s4" data-t="s4"><span class="idx">04</span> The Breed Market</a>
+      <a href="#s5" data-t="s5"><span class="idx">05</span> Territory — 26 Zip Zones</a>
+      <a href="#s6" data-t="s6"><span class="idx">06</span> The Coat Ledger</a>
+      <a href="#s7" data-t="s7"><span class="idx">07</span> Elders &amp; Vitals</a>
+      <a href="#s8" data-t="s8"><span class="idx">08</span> Assessment &amp; Provenance</a>
+    </div>
+
+    <div class="ctrlblock">
+      <div class="ctrl-lab">// HANDLING CONTROLS</div>
+      <button class="btn" id="redactBtn" aria-pressed="false">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+        <span id="redactLbl">DECLASSIFY THE DOGS</span>
+      </button>
+      <button class="btn danger" id="exportBtn">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 9V4h12v5M6 18h12v-8H6v8Z"/><path d="M9 14h6"/></svg>
+        EXPORT / PRINT VIEW
+      </button>
+      <button class="btn" id="tickerBtn" aria-pressed="false">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="13" width="18" height="7"/><path d="M6 16.5h4M12 16.5h3M17 16.5h2"/><path d="M3 8h7M3 4.5h11"/></svg>
+        <span id="tickerLbl">DOG TICKER · OFF</span>
+      </button>
+      <div class="ctrl-lab" style="margin-top:4px">// READING PROGRESS</div>
+      <div style="height:5px;background:var(--inset);border:1px solid var(--line);position:relative;overflow:hidden">
+        <div id="progbar" style="position:absolute;inset:0 auto 0 0;width:0;background:linear-gradient(90deg,var(--amber2),var(--amber));box-shadow:0 0 8px rgba(255,176,0,.5)"></div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ============ CENTER — BRIEF BODY ============ -->
+  <main class="brief">
+
+    <!-- MASTHEAD -->
+    <header class="masthead">
+      <div class="mast-stamp">DECLASSIFIED<small>ALL DOGS GOOD / NO EXCEPTIONS</small></div>
+      <div class="eyebrow">CANINE CENSUS BRIEF · <b>PRIORITY: DELIGHTFUL</b> · SF ACC / PUBLIC RECORDS</div>
+      <h1 class="title">The Dogs of <em>San Francisco</em></h1>
+      <p class="dek">A decade of San Francisco dog-license records — <b style="color:var(--paper)">82,070 license events</b> deduplicated to <b style="color:var(--paper)">51,379 individual dogs</b> — read the way an intelligence desk would read any registry: population, names, breeds, territory, coats, and elders. Cats are <b style="color:var(--paper)">out of scope</b>.</p>
+      <div class="mast-meta mono">
+        <span>MODEL <span class="v">license-event dedup → unique dogs</span></span>
+        <span>UNITS <span class="v">dogs · licenses · %</span></span>
+        <span>CONFIDENCE <span class="v" style="color:var(--green)">VERY GOOD DOGS</span></span>
+        <span>NAMES ON FILE <span class="v tnum">13,525 distinct</span></span>
+      </div>
+    </header>
+
+    <!-- §1 EXECUTIVE SUMMARY -->
+    <section class="sec" id="s1">
+      <div class="sec-h"><span class="sec-n">01</span><h2 class="sec-t">Executive Summary</h2><span class="sec-rule"></span></div>
+
+      <div class="fig" data-draw="callouts" style="margin-bottom:22px">
+        <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+        <div class="fig-h"><span class="ft"><b>FIG.1</b> — HEADLINE COUNTS</span><span class="fu">2017-01 → 2026-05</span></div>
+        <div class="fig-b">
+          <div class="callouts" id="callouts"></div>
+        </div>
+      </div>
+
+      <div class="twocol">
+        <div class="prose">
+          <p class="lead">San Francisco keeps a ledger of its dogs, and the ledger is glorious. Over the last decade the city recorded <b>82,070 dog-license events</b> covering <b>51,379 individual dogs</b> across <b>412 breeds</b>, <b>13,525 distinct names</b>, and <b>26 zip-code zones</b>.<sup>1</sup> This brief reads that registry end to end.</p>
+          <p>Three findings dominate. First, the name market has a ruling dynasty: <span class="redact" tabindex="0" data-secret="Luna — 448 dogs">a single name</span> has held the #1 slot in seven of the last eight years, interrupted only by the <span class="amb">Bella interregnum of 2019</span>.<sup>2</sup> Second, the breed market is mid-realignment — the Chihuahua incumbency is eroding while the poodle-cross bloc <b>nearly tripled</b> its share since 2017. Third, licensing captures only <span class="amb">about half</span> of the city's estimated new dogs each year: the registry is a census with a shadow population.</p>
+          <div class="tryhint mono"><b>TRY</b> · click any <span class="rd">█ REDACTED</span> figure to reveal it — or use "Declassify the dogs" in the left rail to open them all.</div>
+        </div>
+
+        <div>
+          <div class="pullquote">
+            <div class="q">"Luna has held the #1 name for seven of the last eight years. The 2019 Bella interregnum remains under investigation."</div>
+            <div class="a">— SIL K9 Desk · Key Judgment KJ-1</div>
+          </div>
+          <div class="fig" style="margin-top:18px">
+            <span class="corner tl"></span><span class="corner br"></span>
+            <div class="fig-h"><span class="ft">KEY JUDGMENTS</span><span class="fu">CONF: HIGH</span></div>
+            <div class="fig-b" style="padding:6px 14px 12px">
+              <ul style="list-style:none;margin:0;padding:0;display:grid;gap:10px" class="mono">
+                <li style="display:grid;grid-template-columns:34px 1fr;gap:10px;font-size:12px;color:var(--paper2);line-height:1.45"><span style="color:var(--amber)">KJ-1</span><span>The <b style="color:var(--paper)">Luna dynasty</b> is secure — 448 dogs on file, share still rising.</span></li>
+                <li style="display:grid;grid-template-columns:34px 1fr;gap:10px;font-size:12px;color:var(--paper2);line-height:1.45"><span style="color:var(--amber)">KJ-2</span><span>Chihuahua share fell <b style="color:var(--stamp2)">8.1% → 5.9%</b>; the doodle bloc is the insurgent force.</span></li>
+                <li style="display:grid;grid-template-columns:34px 1fr;gap:10px;font-size:12px;color:var(--paper2);line-height:1.45"><span style="color:var(--amber)">KJ-3</span><span>Licensing compliance ≈ <b style="color:var(--paper)">50%</b> of estimated new dogs — the true population runs far ahead of the file.</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- §2 CENSUS & UNDERCOUNT -->
+    <section class="sec" id="s2">
+      <div class="sec-h"><span class="sec-n">02</span><h2 class="sec-t">The Census &amp; the Undercount</h2><span class="sec-rule"></span></div>
+      <div class="twocol">
+        <div class="prose">
+          <p>The registry is a compliance artifact, so it breathes with enforcement and habit. Licensed new dogs ran near <b>9,750 in 2017</b>, collapsed to <b>3,360 by 2022</b> as pandemic-era renewals lapsed, then recovered sharply to <b>7,123 in 2025</b> — the strongest year since the start of the file.<sup>1</sup></p>
+          <p>Set against the city's estimated real intake of <b>~14,200 new dogs a year</b>, licensing captures roughly <span class="amb">one dog in two</span>.<sup>3</sup> For comparison, San Francisco adds new dogs at about <b>twice the rate it adds human babies</b> — the puppies decisively out-recruit the newborns.</p>
+          <p>Seasonality is bureaucratic, not biological: license events peak in <b>March (8,500)</b> and trough in <b>November (5,425)</b>, tracking renewal cycles and the city's late-winter compliance mailers rather than any whelping season.<sup>1</sup></p>
+        </div>
+        <div class="fig" data-draw="funnel">
+          <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+          <div class="fig-h"><span class="ft"><b>FIG.2</b> — THE UNDERCOUNT FUNNEL</span><span class="fu">NEW DOGS · 2025</span></div>
+          <div class="fig-b">
+            <div class="funnel" id="funnel"></div>
+            <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--line);display:flex;justify-content:space-between;font-size:10px;color:var(--dim);letter-spacing:.08em" class="mono">
+              <span>LICENSED / ESTIMATED <b style="color:var(--amber)" id="capturePct">—</b></span>
+              <span>DOGS : BABIES <b style="color:var(--cyan)" id="dogBabyRatio">—</b></span>
+            </div>
+          </div>
+          <div class="fig-cap"><b>Fig. 2</b> — 2025 flow. Estimated new dogs from the source project's registry model; licensed new dogs observed directly; human births from SF vital statistics as published in the same dataset.</div>
+        </div>
+      </div>
+
+      <div class="fig" data-draw="growth" style="margin-top:22px">
+        <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+        <div class="fig-h">
+          <span class="ft"><b>FIG.3</b> — NEW LICENSED DOGS PER YEAR</span>
+          <span class="fu">2026 = YTD THRU MAY</span>
+        </div>
+        <div class="fig-b">
+          <div style="display:flex;gap:20px;margin-bottom:8px;font-size:10px;color:var(--dim);letter-spacing:.08em" class="mono">
+            <span style="display:flex;align-items:center;gap:6px"><span style="width:16px;height:2px;background:var(--amber);display:inline-block"></span>FULL YEAR</span>
+            <span style="display:flex;align-items:center;gap:6px"><span style="width:16px;height:0;border-top:2px dashed var(--amber);display:inline-block"></span>PARTIAL YEAR</span>
+            <span style="margin-left:auto">COVID TROUGH 2022 <b style="color:var(--stamp2)">−66% vs 2017</b></span>
+          </div>
+          <svg id="growthChart" viewBox="0 0 920 340" style="width:100%;height:auto;display:block"></svg>
+          <div id="growthAxis" style="display:flex;justify-content:space-between;margin-top:6px;padding:0 6px" class="mono"></div>
+        </div>
+        <div class="fig-cap"><b>Fig. 3</b> — First-license events per calendar year (a dog's first appearance in the file). Solid = complete years; dashed = 2026 year-to-date through May. The 2017 peak partly reflects the file's opening backlog.</div>
+      </div>
+    </section>
+
+    <!-- §3 NAME MARKET -->
+    <section class="sec" id="s3">
+      <div class="sec-h"><span class="sec-n">03</span><h2 class="sec-t">The Name Market</h2><span class="sec-rule"></span></div>
+      <div class="fig" data-draw="names">
+        <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+        <div class="fig-h">
+          <span class="ft"><b>FIG.4</b> — NAME LEADERBOARD</span>
+          <div class="segtog" id="nameTog">
+            <button data-m="top" class="active">TOP 30</button>
+            <button data-m="rising">RISING</button>
+            <button data-m="fading">FADING</button>
+          </div>
+        </div>
+        <div class="fig-b" id="nameBody" style="max-height:420px;overflow-y:auto"></div>
+        <div class="fig-cap"><b>Fig. 4</b> — Dogs on file per name. ♀ share shown where the registry records sex. Rising/fading = share of each year's license events, 2017 → 2025, in percentage points.</div>
+      </div>
+
+      <div class="twocol" style="margin-top:22px">
+        <div class="prose">
+          <p><b>Luna</b> is the registry's ruling name: <b>448 dogs</b>, #1 every year since 2018 except 2019, when <span class="redact" tabindex="0" data-secret="Bella (65 dogs)">a rival</span> briefly took the crown. The name is also near-perfectly gendered — <span class="amb">99.8% female</span> — making it the most reliable single field in the file.<sup>2</sup></p>
+          <p>The risers are soft, two-syllable, and human: <b>Poppy</b>, <b>Ollie</b>, <b>Millie</b>, <b>Teddy</b>. The faders are the classic dog-names of an earlier city — <b>Buddy</b>, <b>Lucky</b>, <b>Buster</b>, <b>Riley</b> — each losing roughly half its share since 2017. San Francisco increasingly names its dogs like children, and its children like nobody.</p>
+          <p>Below the top of the table, the file dissolves into pure personality: <b>13,525 distinct names</b>, of which thousands appear exactly once.</p>
+        </div>
+        <div class="fig">
+          <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+          <div class="fig-h"><span class="ft"><b>FIG.5</b> — THE DEEP FILE · NAMES OF NOTE</span><span class="fu">CURATED</span></div>
+          <div class="fig-b" id="funnyBody"></div>
+          <div class="fig-cap"><b>Fig. 5</b> — Selected clusters from the long tail. Counts = dogs on file. One-off entries appear exactly once in a decade of records.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- §4 BREED MARKET -->
+    <section class="sec" id="s4">
+      <div class="sec-h"><span class="sec-n">04</span><h2 class="sec-t">The Breed Market</h2><span class="sec-rule"></span></div>
+      <div class="fig" data-draw="breeds">
+        <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+        <div class="fig-h">
+          <span class="ft"><b>FIG.6</b> — BREED REGISTER</span>
+          <div class="segtog" id="breedTog">
+            <button data-m="census" class="active">CENSUS</button>
+            <button data-m="rising">RISING</button>
+            <button data-m="fading">FADING</button>
+          </div>
+        </div>
+        <div class="fig-b" id="breedBody"></div>
+        <div class="fig-cap"><b>Fig. 6</b> — Census = total dogs on file (top 15 of 412 recorded breeds). Rising/fading = share of each year's license events, 2017 → 2025.</div>
+      </div>
+
+      <div class="twocol" style="margin-top:22px">
+        <div class="prose">
+          <p>The <b>Chihuahua</b> remains the incumbent — <b>3,502 dogs</b>, first in the census, first in the Mission — but its share of new licenses has slid from <b>8.1% to 5.9%</b> since 2017.<sup>1</sup> The beneficiaries are retrievers and everything crossed with a poodle: Poodle share up <b>2.55% → 4.34%</b>, Golden Retriever <b>1.74% → 3.49%</b>, Goldendoodle <b>0.78% → 2.05%</b>.</p>
+          <p>Mixes are <b>38.6%</b> of the file, and the registry's cross-breed field reads like a cocktail menu. The designer economy is a <span class="amb">poodle monoculture</span>: seven of the top ten recorded crosses have a poodle parent.<sup>4</sup></p>
+        </div>
+        <div class="fig">
+          <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+          <div class="fig-h"><span class="ft"><b>FIG.7</b> — THE DESIGNER-CROSS REGISTER</span><span class="fu">TOP 10 · n=19,853 MIXES</span></div>
+          <div class="fig-b" style="overflow-x:auto">
+            <table style="width:100%;border-collapse:collapse;min-width:560px" class="mono tnum" id="crossTable"></table>
+          </div>
+          <div class="fig-cap"><b>Fig. 7</b> — Recorded parent-breed crosses and their street names. Trend = change in share of annual license events since 2017, where the cross clears the reporting floor.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- §5 TERRITORY -->
+    <section class="sec" id="s5">
+      <div class="sec-h"><span class="sec-n">05</span><h2 class="sec-t">Territory — 26 Zip Zones</h2><span class="sec-rule"></span></div>
+      <div class="twocol">
+        <div class="fig" data-draw="geo">
+          <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+          <div class="fig-h">
+            <span class="ft"><b>FIG.8</b> — DOGS BY NEIGHBORHOOD</span>
+            <div class="segtog" id="geoTog">
+              <button data-m="dogs" class="active">DOGS</button>
+              <button data-m="pure">PUREBRED %</button>
+              <button data-m="doodle">DOODLES</button>
+            </div>
+          </div>
+          <div class="fig-b">
+            <div class="geohead mono">// ZIP-ZONE AGGREGATION · UNIQUE DOGS</div>
+            <div id="geo" style="max-height:430px;overflow-y:auto"></div>
+          </div>
+          <div class="fig-cap"><b>Fig. 8</b> — Sub-labels show each zone's statistically distinctive breed (highest lift vs citywide). Doodle view = share of zone's dogs that are poodle crosses.</div>
+        </div>
+        <div class="prose">
+          <p>The <b>Mission / Bernal Heights</b> zone is the capital of dog San Francisco: <b>4,636 dogs</b>, top breed Chihuahua, top name Luna, and a distinctive name of its own — <span class="amb">Canelo</span>, four times more common there than anywhere else.<sup>1</sup></p>
+          <p>Purebred share draws a clean gradient across the city: <b>SoMa / Embarcadero (71.5%)</b>, the Presidio and the Marina at the top; the Mission at the bottom (<b>57.6%</b>) — the southeast keeps the city's mutts.</p>
+          <p>The doodle map inverts it. Citywide, one dog in <b>43</b> is a poodle cross; in the <span class="redact" tabindex="0" data-secret="Marina / Cow Hollow — 1 in 22">doodle capital</span> it is one in 22, double the city rate.<sup>4</sup> Doodle density tracks the stroller belt with remarkable fidelity.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- §6 COAT LEDGER -->
+    <section class="sec" id="s6">
+      <div class="sec-h"><span class="sec-n">06</span><h2 class="sec-t">The Coat Ledger</h2><span class="sec-rule"></span></div>
+      <div class="twocol">
+        <div class="fig" data-draw="coats">
+          <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+          <div class="fig-h"><span class="ft"><b>FIG.9</b> — COAT COLORS ON FILE</span><span class="fu">PRIMARY COLOR · TOP 20</span></div>
+          <div class="fig-b" id="coatBody" style="max-height:430px;overflow-y:auto"></div>
+          <div class="fig-cap"><b>Fig. 9</b> — Primary registered coat color. Swatches are rendered from the registry's own palette.</div>
+        </div>
+        <div>
+          <div class="prose">
+            <p>San Francisco's dogs are a city in grayscale with warm accents: <b>Black (26%)</b>, <b>White</b>, <b>Brown</b>, and <b>Tan</b> account for two of every three coats on file. The exotic tail is thin but proud — <b>753 merles</b>, <b>505 blues</b>, <b>71 ticked</b>.<sup>1</sup></p>
+            <p>Where the registry records two colors, the classic tuxedo dominates: <b>black &amp; white</b> is the city's favorite two-tone at <b>4,820 dogs</b>, ahead of brown &amp; white and black &amp; tan.</p>
+          </div>
+          <div class="fig" style="margin-top:6px">
+            <span class="corner tl"></span><span class="corner br"></span>
+            <div class="fig-h"><span class="ft"><b>FIG.10</b> — TWO-TONE COMBINATIONS</span><span class="fu">TOP 12</span></div>
+            <div class="fig-b"><div class="chipwrap" id="twoToneBody"></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- §7 ELDERS & VITALS -->
+    <section class="sec" id="s7">
+      <div class="sec-h"><span class="sec-n">07</span><h2 class="sec-t">Elders &amp; Vitals</h2><span class="sec-rule"></span></div>
+      <div class="twocol">
+        <div class="fig" data-draw="ages">
+          <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+          <div class="fig-h"><span class="ft"><b>FIG.11</b> — AGE DISTRIBUTION · CURRENT FILE</span><span class="fu">RECORDS WITH AGE · MEDIAN 6</span></div>
+          <div class="fig-b">
+            <svg id="ageChart" viewBox="0 0 920 300" style="width:100%;height:auto;display:block"></svg>
+            <div id="ageAxis" style="display:flex;justify-content:space-between;margin-top:6px;padding:0 6px" class="mono"></div>
+          </div>
+          <div class="fig-cap"><b>Fig. 11</b> — Current age of dogs in recent records where age is on file. Few puppies are licensed at age 0; the file skews toward settled, middle-aged dogs.</div>
+        </div>
+        <div class="prose">
+          <p>The median dog on file is <b>six years old</b>, and <b>86.5%</b> are spayed or neutered — a compliance rate most human policy programs would envy. License terms split between the 1-year habit (<b>39,887</b>) and the 3-year commitment (<b>31,945</b>).<sup>1</sup></p>
+          <p>At the far end of the ledger live the elders: <b>45 dogs aged 16 or older</b>, nine of them 18+. The dean of the file is <span class="redact" tabindex="0" data-secret="Ernie — a 20-year-old black Chihuahua">the city's oldest licensed dog</span>, holding court in Potrero Hill / Dogpatch.<sup>5</sup> The elder table below is, statistically and morally, the most important figure in this brief.</p>
+        </div>
+      </div>
+
+      <div class="fig" style="margin-top:22px">
+        <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+        <div class="fig-h"><span class="ft"><b>FIG.12</b> — THE ELDER REGISTER</span><span class="fu">OLDEST ON FILE · 2026</span></div>
+        <div class="fig-b" style="overflow-x:auto">
+          <table style="width:100%;border-collapse:collapse;min-width:640px" class="mono tnum" id="elderTable"></table>
+        </div>
+        <div class="fig-cap"><b>Fig. 12</b> — Oldest dogs in the current file. May they license forever.</div>
+      </div>
+    </section>
+
+    <!-- §8 ASSESSMENT -->
+    <section class="sec" id="s8" style="border-bottom:0">
+      <div class="sec-h"><span class="sec-n">08</span><h2 class="sec-t">Assessment &amp; Provenance</h2><span class="sec-rule"></span></div>
+      <div class="prose" style="max-width:none">
+        <p style="max-width:74ch">We assess with <b style="color:var(--green)">high confidence</b> that the archetypal San Francisco dog is <span class="redact" tabindex="0" data-secret="a six-year-old spayed black Chihuahua named Luna, in the Mission">[REDACTED]</span> — and with equally high confidence that she is a very good girl. The registry's structural story is a city whose dog population is stable, aging, increasingly doodled, and named with steadily more human affection.</p>
+        <p style="max-width:74ch"><b>Provenance.</b> San Francisco publishes no row-level dog-license dataset: the city's own data inventory lists its Animal Care &amp; Control license tables as internal (Level 2–4, staff portal only). The underlying records became public through a Sunshine Ordinance request by the team behind <a href="https://thedogsofsf.com" style="color:var(--cyan);border-bottom:1px dotted var(--line3)">thedogsofsf.com</a>, whose published aggregate statistics this tribute re-reads. Their aggregate payload was retrieved <span class="amb">once</span>, on 2026-08-07; no per-dog records are held here, their API was not crawled, and their robots.txt was honored. A parallel records request for the raw file is drafted in this repository.</p>
+        <div class="pullquote" style="max-width:74ch">
+          <div class="q">"Every register tells you what a city measures. This one tells you what it loves."</div>
+          <div class="a">— Assessment · Bottom Line Up Front</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ RIGHT RAIL — MARGINALIA ============ -->
+  <aside class="rail rail-right">
+    <div class="mg">
+      <div class="mg-lab">FIGURE REGISTER</div>
+      <div class="figreg" id="figreg">
+        <a href="#s1"><span class="fn">FIG.1</span><span class="ft">Headline counts — dogs, licenses, breeds, names</span></a>
+        <a href="#s2"><span class="fn">FIG.2</span><span class="ft">The undercount funnel — estimated vs licensed</span></a>
+        <a href="#s2"><span class="fn">FIG.3</span><span class="ft">New licensed dogs per year, 2017–2026</span></a>
+        <a href="#s3"><span class="fn">FIG.4</span><span class="ft">Name leaderboard (toggle)</span></a>
+        <a href="#s3"><span class="fn">FIG.5</span><span class="ft">The deep file — names of note</span></a>
+        <a href="#s4"><span class="fn">FIG.6</span><span class="ft">Breed register (toggle)</span></a>
+        <a href="#s4"><span class="fn">FIG.7</span><span class="ft">Designer-cross register</span></a>
+        <a href="#s5"><span class="fn">FIG.8</span><span class="ft">Dogs by neighborhood (toggle)</span></a>
+        <a href="#s6"><span class="fn">FIG.9–10</span><span class="ft">Coat ledger &amp; two-tones</span></a>
+        <a href="#s7"><span class="fn">FIG.11–12</span><span class="ft">Age distribution &amp; elder register</span></a>
+      </div>
+    </div>
+
+    <div class="mg">
+      <div class="mg-lab">SOURCES &amp; PROVENANCE</div>
+      <div class="sources">
+        <div class="source"><span class="sn">[1]</span><span class="sd">SF ACC dog-license records <span class="meta">via Sunshine Ordinance · <span class="ok">public records</span></span></span></div>
+        <div class="source"><span class="sn">[2]</span><span class="sd">thedogsofsf.com aggregates <span class="meta">single snapshot 2026-08-07 · <span class="ok">attributed</span></span></span></div>
+        <div class="source"><span class="sn">[3]</span><span class="sd">Registry population model <span class="meta">est. new dogs · source project</span></span></div>
+        <div class="source"><span class="sn">[4]</span><span class="sd">Cross-breed field parse <span class="meta">n=19,853 mixes</span></span></div>
+        <div class="source"><span class="sn">[5]</span><span class="sd">Elder register <span class="meta">2026 file · age on record</span></span></div>
+        <div class="source"><span class="sn">[6]</span><span class="sd">DataSF dataset inventory <span class="meta">ACC tables · <span class="par">internal only</span></span></span></div>
+        <div class="source"><span class="sn">[7]</span><span class="sd">Crawl posture <span class="meta">robots.txt honored · <span class="ok">no API enumeration</span></span></span></div>
+      </div>
+    </div>
+
+    <div class="mg">
+      <div class="mg-lab">CLASSIFICATION</div>
+      <div class="stampgrid">
+        <div class="stampchip"><span class="k">MARKING</span><span class="v" style="color:var(--green)">PUBLIC RECORDS</span></div>
+        <div class="stampchip"><span class="k">DISSEM</span><span class="v">SHARE FREELY</span></div>
+        <div class="stampchip"><span class="k">TREATS</span><span class="v" style="color:var(--amber)">AUTHORIZED</span></div>
+      </div>
+    </div>
+
+    <div class="mg">
+      <div class="mg-lab">ANALYST NOTE</div>
+      <div class="analyst">
+        The undercount is the lede for policy people; the Luna dynasty is the lede for everyone else. Recommend leading the client conversation with the 20-year-old Chihuahua in Potrero Hill, because that is what they will remember.
+        <span class="sig">— K9 DESK · SIL-K9-26·0807</span>
+      </div>
+    </div>
+
+    <div class="mg" style="border-bottom:0">
+      <div class="mg-lab">INTEGRITY</div>
+      <div class="mono" style="font-size:10px;color:var(--dim);line-height:1.7;letter-spacing:.04em">
+        SNAPSHOT · <span style="color:var(--mid)">single fetch · 2026-08-07</span><br>
+        CRAWL <span style="color:var(--green)">NONE</span> · API PATHS <span style="color:var(--green)">HONORED</span><br>
+        A TRIBUTE BUILD · DATA CREDIT BELOW
+      </div>
+    </div>
+  </aside>
+
+  <!-- FOOTER (spans all columns) -->
+  <footer class="foot mono">
+    <span>SOCIAL INTELLIGENCE LABS · CANINE CENSUS BRIEF · <span class="v">K9 LANE</span></span>
+    <span>DATA · SF Animal Care &amp; Control public records, via <a href="https://thedogsofsf.com">The Dogs of San Francisco</a> (<a href="https://x.com/rmcentush">@rmcentush</a>) · a tribute, not an affiliation</span>
+    <span>END OF FILE · SIL-K9-26·0807 · <span class="v">all dogs verified good</span></span>
+  </footer>
+</div>
+
+<!-- ===== OPTIONAL BOTTOM DATA TICKER — off by default, toggled from left rail ===== -->
+<div class="tickerbar mono" id="tickerbar" role="region" aria-label="Headline data ticker">
+  <span class="tk-lab"><span class="dot"></span>DOG TICKER</span>
+  <div class="ticker-wrap"><div class="ticker" id="ticker"></div></div>
+  <button class="tk-hide" id="tickerHide">HIDE</button>
+</div>
+
+<script src="data.js"></script>
+<script>
+"use strict";
+const $  = (s,r=document)=>r.querySelector(s);
+const $$ = (s,r=document)=>[...r.querySelectorAll(s)];
+const RM = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const A = window.AGG;
+const fmt = n => n.toLocaleString("en-US");
+
+/* ===================== TICKER ===================== */
+const TICKER_ITEMS = [
+  "DOGS ON FILE <b>51,379</b>", "LUNA <b>448</b> <span class='up'>▲ dynasty holds</span>",
+  "CHIHUAHUA SHARE <span class='dn'>8.1% → 5.9%</span>", "GOLDENDOODLE <span class='up'>0.78% → 2.05%</span>",
+  "DOODLE DENSITY CITYWIDE <b>1-IN-43</b>", "MARINA DOODLES <b>1-IN-22</b>",
+  "ALTERED <b>86.5%</b>", "MEDIAN AGE <b>6 YRS</b>", "ELDEST · ERNIE <b>20 YRS</b> · POTRERO HILL",
+  "TUXEDO DOGS <b>4,820</b>", "EMPEROR NORTON <b>×2</b>", "SIR WIGGLEBUTT <b>×1</b>",
+  "LICENSING CAPTURE <span class='dn'>~50%</span>", "BREEDS <b>412</b>", "NAMES <b>13,525</b>",
+];
+(function(){
+  const row = TICKER_ITEMS.map(t=>`<span>${t}</span>`).join("");
+  $("#ticker").innerHTML = row + row;
+  const btn = $("#tickerBtn"), lbl = $("#tickerLbl");
+  function setTicker(on){
+    document.body.classList.toggle("ticker-on", on);
+    btn.classList.toggle("on", on);
+    btn.setAttribute("aria-pressed", on);
+    lbl.textContent = on ? "DOG TICKER · ON" : "DOG TICKER · OFF";
+  }
+  btn.addEventListener("click", ()=> setTicker(!document.body.classList.contains("ticker-on")));
+  $("#tickerHide").addEventListener("click", ()=> setTicker(false));
+})();
+
+/* ===================== CLOCK ===================== */
+function tick(){ $("#clock").textContent = new Date().toISOString().slice(11,19); }
+tick(); setInterval(tick,1000);
+
+/* ===================== FIG.1 CALLOUTS ===================== */
+const CALLOUTS = [
+  { l:"DOGS ON FILE",   v:fmt(A.summary.unique_dogs),  s:"unique animals, deduped", c:"var(--amber)" },
+  { l:"LICENSE EVENTS", v:fmt(A.summary.licenses),     s:"2017-01 → 2026-05", c:"var(--cyan)" },
+  { l:"DISTINCT BREEDS",v:String(A.summary.breeds),    s:"incl. every doodle variant", c:"var(--green)" },
+  { l:"DISTINCT NAMES", v:fmt(A.summary.names),        s:"Luna → Sir Wigglebutt", c:"var(--violet)" },
+];
+$("#callouts").innerHTML = CALLOUTS.map(c=>`
+  <div class="callout">
+    <span class="tick" style="background:${c.c};box-shadow:0 0 8px ${c.c}"></span>
+    <div class="cl">${c.l}</div>
+    <div class="cv tnum" style="color:${c.c};text-shadow:0 0 18px ${c.c}55">${c.v}</div>
+    <div class="cs">${c.s}</div>
+  </div>`).join("");
+
+/* ===================== FIG.2 FUNNEL ===================== */
+(function(){
+  const est = A.est_new_dogs_by_year.find(d=>d.year===2025).n;
+  const lic = A.new_dogs_by_year.find(d=>d.year===2025).n;
+  const births = A.sf_births_by_year[A.sf_births_by_year.length-1];
+  const rows = [
+    { k:"EST", name:"Estimated new dogs · 2025", v:est, pct:100, col:"linear-gradient(90deg,#4a3a12,#7a5a12)", tcol:"var(--paper2)", note:"Registry model incl. unlicensed — the real intake" },
+    { k:"LIC", name:"Licensed new dogs · 2025", v:lic, pct:lic/est*100, col:"linear-gradient(90deg,#8a5e08,var(--amber))", tcol:"var(--amber)", note:"First appearance in the license file" },
+    { k:"HUM", name:`Human births · ${births.year}`, v:births.n, pct:births.n/est*100, col:"linear-gradient(90deg,#2c7f8c,var(--cyan))", tcol:"var(--cyan)", note:"SF vital statistics — the competition" },
+  ];
+  $("#funnel").innerHTML = rows.map(f=>`
+    <div class="fn">
+      <div class="fn-h">
+        <span class="fk"><b>${f.k}</b> · ${f.name}</span>
+        <span class="fv tnum" style="color:${f.tcol}">${fmt(f.v)}</span>
+      </div>
+      <div class="fn-track"><div class="fn-fill" data-w="${f.pct.toFixed(1)}" style="background:${f.col}"><span class="sh"></span></div></div>
+      <div class="fn-note">${f.note}</div>
+    </div>`).join("");
+  $("#capturePct").textContent = (lic/est*100).toFixed(0)+"%";
+  $("#dogBabyRatio").textContent = (est/births.n).toFixed(1)+" : 1";
+})();
+
+/* ===================== FIG.4 NAMES (toggle) ===================== */
+const GENDER = new Map(A.name_gender.map(g=>[g.name,g.female_pct]));
+let nameMode = "top";
+function nameRows(){
+  if(nameMode==="top") return A.top_names.map(t=>{
+    const f = GENDER.get(t.name);
+    const sub = f==null ? "" : (f>=50 ? `♀ ${f.toFixed(0)}%` : `♂ ${(100-f).toFixed(0)}%`);
+    return {label:t.name, sub, val:t.n, disp:fmt(t.n), unit:"dogs", cyan:false};
+  });
+  const src = nameMode==="rising" ? A.name_movers.rising : A.name_movers.falling;
+  return src.map(m=>({label:m.name, sub:`${m.first.toFixed(2)} → ${m.last.toFixed(2)} pp`, val:Math.abs(m.delta), disp:(m.delta>0?"+":"")+m.delta.toFixed(2), unit:"pp", cyan:nameMode==="fading"}));
+}
+function renderNames(animate){
+  const rows = nameRows();
+  const max = Math.max(...rows.map(r=>r.val));
+  $("#nameBody").innerHTML = rows.map(r=>`
+    <div class="barrow">
+      <div class="bl">${r.label}${r.sub?`<div class="sub">${r.sub}</div>`:""}</div>
+      <div class="bartrack"><div class="barfill ${r.cyan?'cyan':''}" data-w="${(r.val/max*100).toFixed(1)}" style="width:0"></div></div>
+      <div class="barval">${r.disp}<span class="u"> ${r.unit}</span></div>
+    </div>`).join("");
+  fillBars($("#nameBody"), animate);
+}
+$$("#nameTog button").forEach(b=>b.addEventListener("click",()=>{
+  $$("#nameTog button").forEach(x=>x.classList.remove("active"));
+  b.classList.add("active"); nameMode=b.dataset.m; renderNames(true);
+}));
+
+/* ===================== FIG.5 FUNNY NAMES ===================== */
+(function(){
+  const themes = A.funny_names.slice(0,5);
+  let html = themes.map(t=>`
+    <div class="theme-lab">// ${t.theme}</div>
+    <div class="chipwrap">${t.names.slice(0,7).map(n=>`<span class="chip">${n.name} <b>×${n.n}</b></span>`).join("")}</div>`).join("");
+  const oneoffs = A.funny_oneoffs;
+  html += `<div class="theme-lab">// ${oneoffs[0].group}</div><div class="chipwrap">${oneoffs[0].names.slice(0,8).map(n=>`<span class="chip">${n.name} <b>×${n.n}</b></span>`).join("")}</div>`;
+  html += `<div class="theme-lab">// ${oneoffs[1].group} — one of one</div><div class="chipwrap">${oneoffs[1].names.map(n=>`<span class="chip redact" tabindex="0" data-secret="${n.name}">${n.name}</span>`).join("")}</div>`;
+  $("#funnyBody").innerHTML = html;
+})();
+
+/* ===================== FIG.6 BREEDS (toggle) ===================== */
+let breedMode = "census";
+function breedRows(){
+  if(breedMode==="census") return A.breed_totals.slice(0,15).map(b=>({label:b.breed, sub:"", val:b.n, disp:fmt(b.n), unit:"dogs", cyan:false}));
+  const src = breedMode==="rising" ? A.breed_movers.rising : A.breed_movers.falling;
+  return src.map(m=>({label:m.breed, sub:`${m.first.toFixed(2)} → ${m.last.toFixed(2)} pp`, val:Math.abs(m.delta), disp:(m.delta>0?"+":"")+m.delta.toFixed(2), unit:"pp", cyan:breedMode==="fading"}));
+}
+function renderBreeds(animate){
+  const rows = breedRows();
+  const max = Math.max(...rows.map(r=>r.val));
+  $("#breedBody").innerHTML = rows.map(r=>`
+    <div class="barrow">
+      <div class="bl">${r.label}${r.sub?`<div class="sub">${r.sub}</div>`:""}</div>
+      <div class="bartrack"><div class="barfill ${r.cyan?'cyan':''}" data-w="${(r.val/max*100).toFixed(1)}" style="width:0"></div></div>
+      <div class="barval">${r.disp}<span class="u"> ${r.unit}</span></div>
+    </div>`).join("");
+  fillBars($("#breedBody"), animate);
+}
+$$("#breedTog button").forEach(b=>b.addEventListener("click",()=>{
+  $$("#breedTog button").forEach(x=>x.classList.remove("active"));
+  b.classList.add("active"); breedMode=b.dataset.m; renderBreeds(true);
+}));
+
+/* ===================== FIG.7 CROSS TABLE ===================== */
+(function(){
+  const TREND = { "Goldendoodle":+1.28, "Chiweenie":-0.58, "Maltipoo":-0.18 };
+  const head = `<thead><tr style="text-align:left;border-bottom:1px solid var(--line2);color:var(--dim);font-size:9.5px;letter-spacing:.14em">
+    <th style="padding:7px 8px;font-weight:500">#</th>
+    <th style="padding:7px 8px;font-weight:500">CROSS</th>
+    <th style="padding:7px 8px;font-weight:500">STREET NAME</th>
+    <th style="padding:7px 8px;font-weight:500;text-align:right">ON FILE</th>
+    <th style="padding:7px 8px;font-weight:500;text-align:right">% OF MIXES</th>
+    <th style="padding:7px 8px;font-weight:500;text-align:right">TREND</th></tr></thead>`;
+  const body = A.mix_crosses.map((c,i)=>{
+    const t = TREND[c.nick];
+    const mo = t==null ? `<span style="color:var(--dim)">—</span>` : (t>=0 ? `<span style="color:var(--green)">▲ +${t.toFixed(2)}pp</span>` : `<span style="color:var(--stamp2)">▼ ${t.toFixed(2)}pp</span>`);
+    return `<tr style="border-bottom:1px solid var(--line);transition:background .12s" onmouseover="this.style.background='rgba(255,255,255,.02)'" onmouseout="this.style.background=''">
+      <td style="padding:9px 8px;color:var(--amber)">${i+1}</td>
+      <td style="padding:9px 8px;color:var(--mid)">${c.a} × ${c.b}</td>
+      <td style="padding:9px 8px;color:var(--paper)">${c.nick}</td>
+      <td style="padding:9px 8px;text-align:right;color:var(--paper)">${fmt(c.n)}</td>
+      <td style="padding:9px 8px;text-align:right;color:var(--cyan)">${(c.n/A.mix.mixed_n*100).toFixed(1)}%</td>
+      <td style="padding:9px 8px;text-align:right">${mo}</td></tr>`;
+  }).join("");
+  $("#crossTable").innerHTML = head + `<tbody>${body}</tbody>`;
+})();
+
+/* ===================== FIG.8 GEO (toggle) ===================== */
+const DIST = new Map(A.neighborhoods.map(n=>[n.neighborhood, n]));
+const DOODLE = new Map(A.doodle_geo.rows.map(r=>[r.neighborhood, r]));
+let geoMode = "dogs";
+function geoRows(){
+  if(geoMode==="dogs") return [...A.neighborhoods].sort((a,b)=>b.dogs-a.dogs).map(n=>({
+    label:n.neighborhood, sub:`${n.zip} · ${n.distinctive_breed}`, val:n.dogs, disp:fmt(n.dogs), unit:"dogs", cyan:false}));
+  if(geoMode==="pure") return A.purebred_by_neighborhood.map(n=>({
+    label:n.neighborhood, sub:n.zip, val:n.purebred_pct, disp:n.purebred_pct.toFixed(1), unit:"%", cyan:false}));
+  return [...A.doodle_geo.rows].sort((a,b)=>b.pct-a.pct).map(r=>({
+    label:r.neighborhood, sub:`1 in ${r.one_in}`, val:r.pct, disp:r.pct.toFixed(1), unit:"%", cyan:true}));
+}
+function renderGeo(animate){
+  const rows = geoRows();
+  const max = Math.max(...rows.map(r=>r.val));
+  $("#geo").innerHTML = rows.map(r=>`
+    <div class="barrow" style="grid-template-columns:200px 1fr 104px">
+      <div class="bl">${r.label}<div class="sub">${r.sub}</div></div>
+      <div class="bartrack"><div class="barfill ${r.cyan?'cyan':''}" data-w="${(r.val/max*100).toFixed(1)}" style="width:0"></div></div>
+      <div class="barval">${r.disp}<span class="u"> ${r.unit}</span></div>
+    </div>`).join("");
+  fillBars($("#geo"), animate);
+}
+$$("#geoTog button").forEach(b=>b.addEventListener("click",()=>{
+  $$("#geoTog button").forEach(x=>x.classList.remove("active"));
+  b.classList.add("active"); geoMode=b.dataset.m; renderGeo(true);
+}));
+
+/* ===================== FIG.9 COATS ===================== */
+function renderCoats(animate){
+  const rows = A.colors;
+  const max = Math.max(...rows.map(r=>r.n));
+  const total = rows.reduce((s,r)=>s+r.n,0);
+  $("#coatBody").innerHTML = rows.map(r=>`
+    <div class="barrow" style="grid-template-columns:150px 1fr 96px">
+      <div class="bl"><span class="sw" style="background:${r.hex}"></span>${r.color}</div>
+      <div class="bartrack"><div class="barfill" data-w="${(r.n/max*100).toFixed(1)}" style="width:0;background:linear-gradient(90deg,${r.hex}bb,${r.hex});box-shadow:0 0 12px -2px ${r.hex}88"></div></div>
+      <div class="barval">${fmt(r.n)}<span class="u"> ${(r.n/total*100).toFixed(1)}%</span></div>
+    </div>`).join("");
+  fillBars($("#coatBody"), animate);
+}
+
+/* ===================== FIG.10 TWO-TONE ===================== */
+$("#twoToneBody").innerHTML = A.two_tone.map(t=>`
+  <span class="chip"><span class="sw" style="background:${t.hex1}"></span><span class="sw" style="background:${t.hex2};margin-left:-4px"></span>${t.c1} &amp; ${t.c2} <b>${fmt(t.n)}</b></span>`).join("");
+
+/* ===================== FIG.12 ELDER TABLE ===================== */
+(function(){
+  const head = `<thead><tr style="text-align:left;border-bottom:1px solid var(--line2);color:var(--dim);font-size:9.5px;letter-spacing:.14em">
+    <th style="padding:7px 8px;font-weight:500">#</th>
+    <th style="padding:7px 8px;font-weight:500">NAME</th>
+    <th style="padding:7px 8px;font-weight:500">BREED</th>
+    <th style="padding:7px 8px;font-weight:500">COAT</th>
+    <th style="padding:7px 8px;font-weight:500">HOLDS TERRITORY IN</th>
+    <th style="padding:7px 8px;font-weight:500;text-align:right">AGE</th></tr></thead>`;
+  const body = A.oldest_dogs.dogs.slice(0,10).map((d,i)=>`
+    <tr style="border-bottom:1px solid var(--line);transition:background .12s" onmouseover="this.style.background='rgba(255,255,255,.02)'" onmouseout="this.style.background=''">
+      <td style="padding:9px 8px;color:var(--amber)">${i+1}</td>
+      <td style="padding:9px 8px;color:var(--paper)">${d.name}</td>
+      <td style="padding:9px 8px;color:var(--mid)">${d.breed}</td>
+      <td style="padding:9px 8px;color:var(--mid)"><span class="sw" style="background:${d.hex}"></span>${d.color}</td>
+      <td style="padding:9px 8px;color:var(--mid)">${d.neighborhood}</td>
+      <td style="padding:9px 8px;text-align:right;color:var(--green);font-weight:600">${d.age} yrs</td></tr>`).join("");
+  $("#elderTable").innerHTML = head + `<tbody>${body}</tbody>`;
+})();
+
+/* generic bar filler (respects reduced motion) */
+function fillBars(root, animate){
+  const bars = $$(".barfill[data-w], .fn-fill[data-w]", root);
+  bars.forEach(b=>{
+    const w = b.dataset.w + "%";
+    if(RM || !animate){ b.style.transition="none"; b.style.width=w; requestAnimationFrame(()=>b.style.transition=""); }
+    else { b.style.width="0"; requestAnimationFrame(()=>requestAnimationFrame(()=>b.style.width=w)); }
+  });
+}
+
+/* ===================== FIG.3 NEW DOGS LINE CHART ===================== */
+function drawGrowth(animate){
+  const svg = $("#growthChart");
+  const years = A.new_dogs_by_year.map(d=>d.year);
+  const vals  = A.new_dogs_by_year.map(d=>d.n);
+  const HIST_END = years.indexOf(2025);
+  const W=920,H=340, padL=48, padR=16, padT=16, padB=8;
+  const iW=W-padL-padR, iH=H-padT-padB;
+  const yMax=10000;
+  const n=vals.length;
+  const x = i => padL + (i/(n-1))*iW;
+  const y = v => padT + iH - (v/yMax)*iH;
+  const C="#ffb000";
+
+  let grid="";
+  for(let g=0; g<=4; g++){
+    const gy = padT + (g/4)*iH;
+    grid += `<line x1="${padL}" y1="${gy.toFixed(1)}" x2="${W-padR}" y2="${gy.toFixed(1)}" stroke="#202630" stroke-width="1" stroke-dasharray="2 6"/>`;
+    grid += `<text x="4" y="${(gy+3).toFixed(1)}" fill="#59626d" font-size="9" font-family="IBM Plex Mono">${((yMax*(1-g/4))/1000).toFixed(1)}k</text>`;
+  }
+  const bx = x(HIST_END);
+  grid += `<line x1="${bx.toFixed(1)}" y1="${padT}" x2="${bx.toFixed(1)}" y2="${padT+iH}" stroke="#2c333d" stroke-width="1" stroke-dasharray="1 4"/>`;
+  grid += `<text x="${(bx+4).toFixed(1)}" y="${(padT+11)}" fill="#59626d" font-size="8.5" font-family="IBM Plex Mono" letter-spacing="1">YTD →</text>`;
+
+  const pathFor = (a,b)=>{ let d=""; for(let i=a;i<=b;i++){ d+=(i===a?"M":"L")+x(i).toFixed(1)+" "+y(vals[i]).toFixed(1)+" "; } return d.trim(); };
+  const areaFor = (a,b)=> pathFor(a,b)+` L ${x(b).toFixed(1)} ${(padT+iH)} L ${x(a).toFixed(1)} ${(padT+iH)} Z`;
+
+  let g2="";
+  g2 += `<path d="${areaFor(0,HIST_END)}" fill="url(#gA)" opacity="0.9"/>`;
+  g2 += `<path id="lnHist" d="${pathFor(0,HIST_END)}" fill="none" stroke="${C}" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" style="filter:drop-shadow(0 0 5px ${C}90)"/>`;
+  g2 += `<path d="${pathFor(HIST_END,n-1)}" fill="none" stroke="${C}" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 5" opacity="0.7" style="filter:drop-shadow(0 0 5px ${C}70)"/>`;
+  for(let i=0;i<n;i++){
+    const isPartial = i>HIST_END;
+    g2 += `<circle cx="${x(i).toFixed(1)}" cy="${y(vals[i]).toFixed(1)}" r="${i===0||i===HIST_END?3.6:2.4}" fill="${isPartial?'#0a0b0e':C}" stroke="${C}" stroke-width="1.4" opacity="${isPartial?0.7:1}"/>`;
+  }
+  const trough = vals.indexOf(Math.min(...vals.slice(0,HIST_END+1)));
+  g2 += `<text x="${x(0).toFixed(1)}" y="${(y(vals[0])-10).toFixed(1)}" fill="${C}" font-size="11" font-family="IBM Plex Mono" text-anchor="start">${fmt(vals[0])}</text>`;
+  g2 += `<text x="${x(trough).toFixed(1)}" y="${(y(vals[trough])+20).toFixed(1)}" fill="#ff6a58" font-size="11" font-family="IBM Plex Mono" text-anchor="middle">${fmt(vals[trough])}</text>`;
+  g2 += `<text x="${x(HIST_END).toFixed(1)}" y="${(y(vals[HIST_END])-12).toFixed(1)}" fill="${C}" font-size="12" font-family="IBM Plex Mono" text-anchor="middle" style="text-shadow:0 0 8px ${C}">${fmt(vals[HIST_END])}</text>`;
+
+  const defs = `<defs><linearGradient id="gA" x1="0" x2="0" y1="0" y2="1">
+    <stop offset="0" stop-color="${C}" stop-opacity="0.28"/><stop offset="1" stop-color="${C}" stop-opacity="0"/>
+  </linearGradient></defs>`;
+
+  svg.innerHTML = defs + grid + g2;
+
+  if(animate && !RM){
+    const ln = svg.querySelector("#lnHist");
+    if(ln){ const len=ln.getTotalLength(); ln.style.strokeDasharray=len; ln.style.strokeDashoffset=len;
+      requestAnimationFrame(()=>requestAnimationFrame(()=>{ ln.style.transition="stroke-dashoffset 1.2s cubic-bezier(.22,.61,.36,1)"; ln.style.strokeDashoffset=0; }));
+    }
+  }
+  $("#growthAxis").innerHTML = years.map(yr=>`<span style="font-size:9.5px;letter-spacing:.02em;color:var(--mid)">${String(yr).slice(2)}</span>`).join("");
+}
+
+/* ===================== FIG.11 AGE CHART ===================== */
+function drawAges(animate){
+  const svg = $("#ageChart");
+  const vals = A.age_distribution.map(d=>d.n);
+  const W=920,H=300, padL=44, padR=16, padT=16, padB=8;
+  const iW=W-padL-padR, iH=H-padT-padB;
+  const yMax=800;
+  const n=vals.length;
+  const x = i => padL + (i/(n-1))*iW;
+  const y = v => padT + iH - (v/yMax)*iH;
+  const C="#45b6c7";
+
+  let grid="";
+  for(let g=0; g<=4; g++){
+    const gy = padT + (g/4)*iH;
+    grid += `<line x1="${padL}" y1="${gy.toFixed(1)}" x2="${W-padR}" y2="${gy.toFixed(1)}" stroke="#202630" stroke-width="1" stroke-dasharray="2 6"/>`;
+    grid += `<text x="4" y="${(gy+3).toFixed(1)}" fill="#59626d" font-size="9" font-family="IBM Plex Mono">${(yMax*(1-g/4)).toFixed(0)}</text>`;
+  }
+  const mx = x(A.age_median);
+  grid += `<line x1="${mx.toFixed(1)}" y1="${padT}" x2="${mx.toFixed(1)}" y2="${padT+iH}" stroke="#ffb000" stroke-width="1" stroke-dasharray="3 4" opacity="0.6"/>`;
+  grid += `<text x="${(mx+5).toFixed(1)}" y="${(padT+12)}" fill="#ffb000" font-size="9" font-family="IBM Plex Mono" letter-spacing="1">MEDIAN ${A.age_median}</text>`;
+
+  let d="", area="";
+  for(let i=0;i<n;i++){ d+=(i===0?"M":"L")+x(i).toFixed(1)+" "+y(vals[i]).toFixed(1)+" "; }
+  area = d + ` L ${x(n-1).toFixed(1)} ${(padT+iH)} L ${x(0).toFixed(1)} ${(padT+iH)} Z`;
+
+  let g2 = `<path d="${area}" fill="url(#gC)" opacity="0.9"/>`;
+  g2 += `<path id="lnAge" d="${d.trim()}" fill="none" stroke="${C}" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" style="filter:drop-shadow(0 0 5px ${C}90)"/>`;
+  for(let i=0;i<n;i+=2){ g2 += `<circle cx="${x(i).toFixed(1)}" cy="${y(vals[i]).toFixed(1)}" r="2.2" fill="${C}"/>`; }
+  const eld = n-1;
+  g2 += `<text x="${x(eld).toFixed(1)}" y="${(y(vals[eld])-10).toFixed(1)}" fill="#46c98b" font-size="10" font-family="IBM Plex Mono" text-anchor="end">the elders</text>`;
+
+  const defs = `<defs><linearGradient id="gC" x1="0" x2="0" y1="0" y2="1">
+    <stop offset="0" stop-color="${C}" stop-opacity="0.25"/><stop offset="1" stop-color="${C}" stop-opacity="0"/>
+  </linearGradient></defs>`;
+  svg.innerHTML = defs + grid + g2;
+
+  if(animate && !RM){
+    const ln = svg.querySelector("#lnAge");
+    if(ln){ const len=ln.getTotalLength(); ln.style.strokeDasharray=len; ln.style.strokeDashoffset=len;
+      requestAnimationFrame(()=>requestAnimationFrame(()=>{ ln.style.transition="stroke-dashoffset 1.2s cubic-bezier(.22,.61,.36,1)"; ln.style.strokeDashoffset=0; }));
+    }
+  }
+  $("#ageAxis").innerHTML = A.age_distribution.map(a=>`<span style="font-size:9.5px;color:var(--mid)">${a.age}</span>`).join("");
+}
+
+/* ===================== DRAW-ON-SCROLL ===================== */
+const drawn = new Set();
+const drawObs = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(!e.isIntersecting) return;
+    const key = e.target.dataset.draw;
+    if(drawn.has(key)) return;
+    drawn.add(key);
+    if(key==="names") renderNames(true);
+    else if(key==="breeds") renderBreeds(true);
+    else if(key==="geo") renderGeo(true);
+    else if(key==="coats") renderCoats(true);
+    else if(key==="growth") drawGrowth(true);
+    else if(key==="ages") drawAges(true);
+    else if(key==="funnel") fillBars(e.target, true);
+    drawObs.unobserve(e.target);
+  });
+},{ threshold:0.25 });
+$$("[data-draw]").forEach(el=>drawObs.observe(el));
+
+// initial render (non-animated fallback for anything already in view)
+renderNames(false);
+renderBreeds(false);
+renderGeo(false);
+renderCoats(false);
+drawGrowth(false);
+drawAges(false);
+
+/* ===================== SCROLL-SPY ===================== */
+const links = new Map($$("#toc a").map(a=>[a.dataset.t, a]));
+const spy = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      links.forEach(a=>a.classList.remove("active"));
+      const a = links.get(e.target.id); if(a) a.classList.add("active");
+    }
+  });
+},{ rootMargin:"-40% 0px -55% 0px", threshold:0 });
+$$("section.sec").forEach(s=>spy.observe(s));
+
+/* ===================== READING PROGRESS ===================== */
+const prog = $("#progbar");
+function onScroll(){
+  const h = document.documentElement.scrollHeight - window.innerHeight;
+  const p = h>0 ? Math.min(100, window.scrollY/h*100) : 0;
+  prog.style.width = p+"%";
+}
+window.addEventListener("scroll", onScroll, {passive:true}); onScroll();
+
+/* ===================== REDACTION ===================== */
+function wireRedactions(){
+  $$(".redact").forEach(el=>{
+    if(el.dataset.wired) return; el.dataset.wired="1";
+    const orig = el.textContent;
+    el._orig = orig;
+    const reveal = ()=>{ el.classList.add("revealed"); el.textContent = el.dataset.secret||orig; };
+    el.addEventListener("click", ()=> el.classList.contains("revealed") ? null : reveal());
+    el.addEventListener("keydown", e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); reveal(); } });
+  });
+}
+wireRedactions();
+
+let declassified=false;
+$("#redactBtn").addEventListener("click", ()=>{
+  declassified=!declassified;
+  const btn=$("#redactBtn");
+  $$(".redact").forEach(el=>{
+    if(declassified){ el.classList.add("revealed"); el.textContent=el.dataset.secret||el._orig; }
+    else { el.classList.remove("revealed"); el.textContent=el._orig; }
+  });
+  btn.classList.toggle("on", declassified);
+  btn.setAttribute("aria-pressed", declassified);
+  $("#redactLbl").textContent = declassified ? "RECLASSIFY THE DOGS" : "DECLASSIFY THE DOGS";
+});
+
+/* ===================== EXPORT / PRINT ===================== */
+$("#exportBtn").addEventListener("click", ()=>{
+  document.body.classList.add("export");
+  const prev = declassified;
+  $$(".redact").forEach(el=>{ el.classList.add("revealed"); el.textContent=el.dataset.secret||el._orig; });
+  window.print();
+  setTimeout(()=>{
+    document.body.classList.remove("export");
+    if(!prev){ $$(".redact").forEach(el=>{ el.classList.remove("revealed"); el.textContent=el._orig; }); }
+  }, 400);
+});
+</script>
+</body>
+</html>
