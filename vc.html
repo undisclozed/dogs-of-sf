@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SIL // K9 DESK — VC Dog Attribution</title>
+<meta name="description" content="Type a VC's handle. Receive their statistically assessed dog. Satire, powered by real San Francisco dog-census distributions." />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🐕</text></svg>" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    color-scheme: dark;
+    --bg:#0a0b0e; --surface:#0d0f13; --panel:#111419; --panel2:#161a20; --inset:#08090b;
+    --line:#202630; --line2:#2c333d; --line3:#3a424d;
+    --dim:#59626d; --mid:#869099; --ink:#c3cad2; --paper:#d9d3c6; --paper2:#b7b2a6;
+    --amber:#ffb000; --amber2:#ff8a00; --amberdim:#7a5a12;
+    --stamp:#d94b3a; --stamp2:#ff6a58; --green:#46c98b; --cyan:#45b6c7; --violet:#9a7bff;
+    --mono:"IBM Plex Mono", ui-monospace, monospace; --serif:"Newsreader", Georgia, serif;
+  }
+  *{ box-sizing:border-box; -webkit-font-smoothing:antialiased; }
+  html,body{ margin:0; padding:0; }
+  body{
+    min-height:100dvh; background-color:var(--bg);
+    background-image:
+      radial-gradient(1100px 620px at 8% -6%, rgba(255,176,0,0.055), transparent 60%),
+      radial-gradient(900px 560px at 100% 0%, rgba(217,75,58,0.05), transparent 55%),
+      radial-gradient(1200px 800px at 50% 120%, rgba(69,182,199,0.035), transparent 60%),
+      linear-gradient(180deg,#0a0b0e 0%, #08090b 100%);
+    color:var(--ink); font-family:var(--mono); font-size:13px; line-height:1.5;
+  }
+  ::selection{ background:var(--amber); color:#0a0b0e; }
+  a{ color:inherit; text-decoration:none; }
+  .scan::before{
+    content:""; position:fixed; inset:0; pointer-events:none; z-index:60;
+    background: repeating-linear-gradient(0deg, rgba(255,255,255,0.014) 0px, rgba(255,255,255,0.014) 1px, transparent 1px, transparent 3px);
+    mix-blend-mode:overlay;
+  }
+  .vignette{ position:fixed; inset:0; pointer-events:none; z-index:58; box-shadow: inset 0 0 260px 60px rgba(0,0,0,0.6); }
+  .mono{ font-family:var(--mono); } .tnum{ font-variant-numeric:tabular-nums; }
+
+  .statusbar{
+    position:sticky; top:0; z-index:50; background:var(--surface); border-bottom:1px solid var(--line);
+    height:34px; display:flex; align-items:center; gap:16px; padding:0 14px; font-size:11px; letter-spacing:.06em; overflow:hidden;
+  }
+  .status-l{ display:flex; align-items:center; gap:9px; color:var(--amber); font-weight:600; }
+  .status-l .dot{ width:6px;height:6px;border-radius:50%;background:var(--green); box-shadow:0 0 8px var(--green); }
+  .purpose{ flex:1; min-width:0; text-align:center; color:var(--mid); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .purpose b{ color:var(--paper2); font-weight:500; }
+  .status-r{ display:flex; align-items:center; gap:14px; color:var(--dim); }
+  .status-r a{ color:var(--mid); border-bottom:1px dotted var(--line3); }
+  .status-r a:hover{ color:var(--amber); }
+
+  .wrap{ max-width:880px; margin:0 auto; padding:0 clamp(16px,3vw,40px) 60px; }
+  .masthead{ padding:38px 0 24px; border-bottom:1px solid var(--line2); position:relative; }
+  .eyebrow{ font-size:10px; letter-spacing:.32em; color:var(--dim); text-transform:uppercase; padding-right:190px; }
+  @media(max-width:720px){ .eyebrow{ padding-right:0; } }
+  .eyebrow b{ color:var(--stamp2); font-weight:600; }
+  h1.title{ font-family:var(--serif); font-weight:500; color:var(--paper); font-size:clamp(30px,4.6vw,52px); line-height:1.04; margin:12px 0 0; }
+  h1.title em{ font-style:italic; color:var(--amber); }
+  .dek{ font-family:var(--serif); font-size:clamp(15px,1.5vw,18px); color:var(--paper2); margin-top:13px; max-width:64ch; line-height:1.55; }
+  .mast-stamp{
+    position:absolute; top:30px; right:0; transform:rotate(6deg);
+    border:1.5px solid var(--stamp); color:var(--stamp2); font-size:11px; font-weight:600; letter-spacing:.2em; padding:7px 14px;
+    box-shadow: inset 0 0 0 3px rgba(217,75,58,.12), 0 0 26px -8px rgba(217,75,58,.5); text-align:center; line-height:1.35;
+  }
+  .mast-stamp small{ display:block; font-size:8.5px; letter-spacing:.24em; color:var(--stamp); font-weight:400; }
+  @media(max-width:720px){ .mast-stamp{ position:static; display:inline-block; transform:none; margin-top:16px; } }
+
+  /* search */
+  .deskrow{ margin-top:26px; position:relative; }
+  .desklab{ font-size:9.5px; letter-spacing:.26em; color:var(--dim); margin-bottom:8px; }
+  .searchbox{ display:flex; border:1px solid var(--line2); background:var(--panel); }
+  .searchbox .at{ padding:0 0 0 14px; display:flex; align-items:center; color:var(--amber); font-weight:600; font-size:16px; }
+  .searchbox input{
+    flex:1; background:transparent; border:0; outline:0; color:var(--paper); font-family:var(--mono);
+    font-size:16px; padding:14px 10px; letter-spacing:.03em;
+  }
+  .searchbox input::placeholder{ color:var(--dim); }
+  .searchbox button{
+    font-family:var(--mono); font-size:11px; letter-spacing:.16em; font-weight:600; color:#0a0b0e;
+    background:linear-gradient(90deg,var(--amber2),var(--amber)); border:0; padding:0 22px; cursor:pointer;
+  }
+  .searchbox button:hover{ filter:brightness(1.08); }
+  .sugg{
+    position:absolute; left:0; right:0; top:100%; z-index:40; background:var(--panel2); border:1px solid var(--line2); border-top:0;
+    max-height:280px; overflow-y:auto; display:none;
+  }
+  .sugg.open{ display:block; }
+  .sugg a{ display:flex; justify-content:space-between; gap:10px; padding:8px 14px; font-size:12px; color:var(--mid); border-bottom:1px solid var(--line); cursor:pointer; }
+  .sugg a:hover, .sugg a.hot{ background:rgba(255,176,0,.07); color:var(--paper); }
+  .sugg .fc{ color:var(--dim); font-size:10.5px; }
+  .quickrow{ margin-top:10px; display:flex; flex-wrap:wrap; gap:6px; align-items:center; }
+  .quickrow .ql{ font-size:9.5px; letter-spacing:.18em; color:var(--dim); margin-right:4px; }
+  .qchip{ border:1px solid var(--line2); background:var(--inset); padding:4px 10px; font-size:10.5px; color:var(--paper2); cursor:pointer; transition:color .14s,border-color .14s; }
+  .qchip:hover{ color:var(--amber); border-color:var(--amberdim); }
+
+  /* dossier card */
+  .card{ margin-top:30px; position:relative; background:linear-gradient(180deg,var(--panel2),var(--panel)); border:1px solid var(--line); display:none; }
+  .card.show{ display:block; animation:cardin .4s cubic-bezier(.16,1,.3,1); }
+  @keyframes cardin{ from{ opacity:0; transform:translateY(10px);} to{ opacity:1; transform:none;} }
+  .card::before{ content:""; position:absolute; inset:0 0 auto 0; height:1px; background:linear-gradient(90deg,transparent,rgba(255,176,0,.4),transparent); opacity:.6; }
+  .corner{ position:absolute; width:9px; height:9px; border-color:var(--line3); z-index:2; }
+  .corner.tl{ top:-1px; left:-1px; border-top:1px solid; border-left:1px solid; }
+  .corner.tr{ top:-1px; right:-1px; border-top:1px solid; border-right:1px solid; }
+  .corner.bl{ bottom:-1px; left:-1px; border-bottom:1px solid; border-left:1px solid; }
+  .corner.br{ bottom:-1px; right:-1px; border-bottom:1px solid; border-right:1px solid; }
+  .card-h{ display:flex; align-items:center; justify-content:space-between; gap:10px; padding:11px 16px; border-bottom:1px solid var(--line); flex-wrap:wrap; }
+  .card-h .ft{ font-size:10.5px; letter-spacing:.14em; color:var(--mid); text-transform:uppercase; }
+  .card-h .ft b{ color:var(--amber); font-weight:600; }
+  .satstamp{
+    font-size:9px; font-weight:600; letter-spacing:.2em; color:var(--stamp2);
+    border:1px solid var(--stamp); padding:3px 9px;
+    box-shadow: inset 0 0 0 2px rgba(217,75,58,.1);
+  }
+  .card-b{ padding:20px 16px; }
+  .subject{ display:flex; justify-content:space-between; gap:14px; flex-wrap:wrap; align-items:baseline; padding-bottom:14px; border-bottom:1px dashed var(--line2); }
+  .subject .sh{ font-family:var(--serif); font-size:24px; color:var(--paper); }
+  .subject .sh b{ color:var(--amber); font-weight:500; }
+  .subject .sm{ font-size:10.5px; color:var(--dim); letter-spacing:.08em; }
+  .subject .sm .v{ color:var(--mid); }
+
+  .verdictgrid{ display:grid; grid-template-columns:repeat(2,1fr); gap:1px; background:var(--line); border:1px solid var(--line); margin-top:16px; }
+  @media(min-width:640px){ .verdictgrid{ grid-template-columns:repeat(4,1fr); } }
+  .vcell{ background:var(--panel); padding:14px 12px; position:relative; }
+  .vcell .cl{ font-size:9px; letter-spacing:.2em; color:var(--dim); text-transform:uppercase; }
+  .vcell .cv{ font-family:var(--mono); font-weight:600; font-size:19px; line-height:1.15; margin-top:8px; color:var(--paper); }
+  .vcell .cs{ font-size:9.5px; color:var(--dim); margin-top:6px; letter-spacing:.03em; }
+  .sw{ display:inline-block; width:11px; height:11px; border:1px solid var(--line3); margin-right:7px; vertical-align:-1px; border-radius:1px; }
+
+  .assess{ margin-top:18px; font-family:var(--serif); font-size:16.5px; line-height:1.6; color:var(--paper); max-width:66ch; }
+  .assess .amb{ color:var(--amber); font-style:italic; }
+  .assess b{ font-weight:500; }
+
+  .basis{ margin-top:16px; }
+  .basis .bl-lab{ font-size:9.5px; letter-spacing:.24em; color:var(--dim); margin-bottom:9px; }
+  .basis ul{ list-style:none; margin:0; padding:0; display:grid; gap:7px; }
+  .basis li{ display:grid; grid-template-columns:26px 1fr; gap:9px; font-size:11.5px; color:var(--paper2); line-height:1.5; }
+  .basis li .sn{ color:var(--cyan); }
+  .basis li .hot{ color:var(--amber); }
+  .basis li .grn{ color:var(--green); }
+
+  .confrow{ margin-top:18px; display:flex; align-items:center; gap:14px; flex-wrap:wrap; }
+  .confbar{ flex:1; min-width:200px; height:8px; background:var(--inset); border:1px solid var(--line); position:relative; overflow:hidden; }
+  .conffill{ position:absolute; inset:0 auto 0 0; width:0; background:linear-gradient(90deg,var(--amber2),var(--amber)); box-shadow:0 0 10px rgba(255,176,0,.5); transition:width .9s cubic-bezier(.16,1,.3,1); }
+  .confnum{ font-size:15px; font-weight:600; color:var(--amber); }
+  .conflab{ font-size:9.5px; letter-spacing:.2em; color:var(--dim); }
+
+  .card-f{ padding:10px 16px; border-top:1px solid var(--line); display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; font-size:9.5px; color:var(--dim); letter-spacing:.08em; }
+  .card-f b{ color:var(--stamp2); font-weight:600; }
+  .rerun{ font-family:var(--mono); font-size:10px; letter-spacing:.14em; color:var(--mid); background:transparent; border:1px solid var(--line2); padding:5px 12px; cursor:pointer; }
+  .rerun:hover{ color:var(--amber); border-color:var(--amberdim); }
+
+  .method{ margin-top:34px; border-top:1px solid var(--line); padding-top:20px; font-size:11px; color:var(--dim); line-height:1.7; max-width:76ch; }
+  .method b{ color:var(--mid); font-weight:500; }
+  .method a{ color:var(--cyan); border-bottom:1px dotted var(--line3); }
+
+  .foot{ border-top:1px solid var(--line2); margin-top:44px; padding:16px 0 0; display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px; font-size:10px; color:var(--dim); letter-spacing:.08em; }
+  .foot a{ color:var(--mid); border-bottom:1px dotted var(--line3); }
+  .foot a:hover{ color:var(--amber); }
+</style>
+</head>
+<body class="scan">
+<div class="vignette"></div>
+
+<div class="statusbar mono">
+  <div class="status-l"><span class="dot"></span> SIL//K9 DESK</div>
+  <div class="purpose">Attribution desk: <b>type a VC, receive their statistically assessed dog.</b> Satire — no dog records name any owner.</div>
+  <div class="status-r">
+    <a href="/">THE CENSUS</a>
+    <a href="/sandhill">SAND HILL BRIEF</a>
+  </div>
+</div>
+
+<div class="wrap">
+  <header class="masthead">
+    <div class="mast-stamp">SATIRE<small>MODELED · NOT RECORDS</small></div>
+    <div class="eyebrow">CANINE ATTRIBUTION DESK · <b>PRIORITY: FRIVOLOUS</b> · REGISTRY n=9,658 VC ACCOUNTS</div>
+    <h1 class="title">Which Dog Does <em>Your VC</em> Have?</h1>
+    <p class="dek">San Francisco's dog-license file names no owners. So this desk does what any responsible intelligence shop would do: it <b style="color:var(--paper)">models</b> one. Enter a venture capitalist's X handle; receive their assessed dog, drawn from the real distributions of 51,379 licensed San Francisco dogs.</p>
+  </header>
+
+  <div class="deskrow">
+    <div class="desklab">// SUBJECT HANDLE</div>
+    <div class="searchbox">
+      <span class="at">@</span>
+      <input id="q" autocomplete="off" spellcheck="false" placeholder="paulg, garrytan, eladgil…" />
+      <button id="go">ASSESS</button>
+    </div>
+    <div class="sugg" id="sugg"></div>
+    <div class="quickrow" id="quick"><span class="ql">// TRY</span></div>
+  </div>
+
+  <div class="card" id="card">
+    <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+    <div class="card-h">
+      <span class="ft"><b>K9 ATTRIBUTION</b> — SUBJECT DOSSIER <span id="ref" style="color:var(--dim)"></span></span>
+      <span class="satstamp">SATIRE · MODELED · NOT RECORDS</span>
+    </div>
+    <div class="card-b">
+      <div class="subject">
+        <div class="sh">@<b id="c-handle"></b> <span id="c-name" style="font-size:15px;color:var(--paper2)"></span></div>
+        <div class="sm"><span id="c-reg"></span></div>
+      </div>
+      <div class="verdictgrid" id="verdict"></div>
+      <p class="assess" id="c-assess"></p>
+      <div class="basis">
+        <div class="bl-lab">// BASIS OF ASSESSMENT</div>
+        <ul id="c-basis"></ul>
+      </div>
+      <div class="confrow">
+        <span class="conflab">CONFIDENCE</span>
+        <div class="confbar"><div class="conffill" id="conffill"></div></div>
+        <span class="confnum tnum" id="confnum"></span>
+        <button class="rerun" id="rerun">RE-RUN MODEL</button>
+      </div>
+    </div>
+    <div class="card-f">
+      <span><b>SATIRE.</b> The dog is modeled from public aggregate statistics; no license record names any owner. Any resemblance to an actual dog is the dog's fault.</span>
+      <span>SIL·K9 DESK · thedogsofsf.com data · share the screenshot, keep the stamp</span>
+    </div>
+  </div>
+
+  <div class="method">
+    <b>METHOD.</b> Subject registry: 9,658 investor accounts from our X archive; bios reduced to signal keywords. Dog priors: the real Dogs-of-SF census — breed shares, neighborhood distinctiveness lifts, doodle density (citywide 1-in-43, Marina 1-in-22), coat distribution, name table, 86.5% altered rate. A deterministic model seeded by the handle maps subject signals onto these distributions. It is exactly as scientific as it sounds. Aggregates credit <a href="https://thedogsofsf.com">thedogsofsf.com</a> (@rmcentush). No per-dog or per-owner records exist here; the only real facts about the subject are the bio keywords quoted in the basis.
+  </div>
+
+  <footer class="foot mono">
+    <span>SOCIAL INTELLIGENCE LABS · K9 ATTRIBUTION DESK</span>
+    <span><a href="/">THE DOGS OF SAN FRANCISCO</a> · <a href="/sandhill">THE DOGS OF SAND HILL ROAD</a></span>
+  </footer>
+</div>
+
+<script src="data.js"></script>
+<script src="vcs.js"></script>
+<script>
+"use strict";
+const $ = (s,r=document)=>r.querySelector(s);
+const A = window.AGG, V = window.VCS;
+const fmt = n => n.toLocaleString("en-US");
+
+/* deterministic PRNG from handle */
+function seedOf(str){ let h=2166136261>>>0; for(const c of str){ h^=c.charCodeAt(0); h=Math.imul(h,16777619)>>>0; } return h; }
+function mulberry(a){ return function(){ a|=0; a=(a+0x6D2B79F5)|0; let t=Math.imul(a^(a>>>15),1|a); t=(t+Math.imul(t^(t>>>7),61|t))^t; return ((t^(t>>>14))>>>0)/4294967296; }; }
+const pick=(r,arr)=>arr[Math.floor(r()*arr.length)];
+function wpick(r,items,wts){ const tot=wts.reduce((s,w)=>s+w,0); let x=r()*tot; for(let i=0;i<items.length;i++){ x-=wts[i]; if(x<=0) return items[i]; } return items[items.length-1]; }
+
+/* zone priors: VC-plausible zones + keyword routing */
+const ZONES = ["Marina / Cow Hollow","Pacific Heights","Castro / Noe Valley","Russian Hill / Polk Gulch","SoMa / Embarcadero","Presidio","Mission Bay","Mission / Bernal Heights","Embarcadero","North Beach"];
+const ZONE_W = [22,16,12,12,10,8,8,6,4,4];
+const KW_ZONE = { "crypto":"Mission Bay","web3":"Mission Bay","AI":"SoMa / Embarcadero","deeptech":"SoMa / Embarcadero","climate":"Presidio","fintech":"Embarcadero","consumer":"Marina / Cow Hollow","health":"Mission Bay","bio":"Mission Bay","SaaS":"SoMa / Embarcadero","contrarian":"Mission / Bernal Heights","NYC":"Russian Hill / Polk Gulch" };
+const zoneByName = new Map(A.neighborhoods.map(z=>[z.neighborhood,z]));
+const doodleByName = new Map(A.doodle_geo.rows.map(z=>[z.neighborhood,z]));
+
+/* breed priors */
+const DOODLES = ["Goldendoodle","Labradoodle","Bernedoodle","Cavapoo","Maltipoo","Poodle Mix"];
+const STATUS_BREEDS = ["Golden Retriever","French Bulldog","Welsh Corgi","Australian Shepherd","Shiba Inu","Poodle"];
+const NAME_POOL_TOP = A.top_names.map(t=>t.name);
+const THEMES = Object.fromEntries(A.funny_names.map(t=>[t.theme,t.names.map(n=>n.name)]));
+const nameCount = new Map([...A.top_names.map(t=>[t.name,t.n]), ...A.funny_names.flatMap(t=>t.names.map(n=>[n.name,n.n]))]);
+
+function assess(handle){
+  const key = handle.toLowerCase().replace(/^@/,"");
+  const vc = V[key] || null;
+  const tags = vc ? vc[3] : [];
+  const fc = vc ? vc[2] : 0;
+  const canine = tags.includes("CANINE-DISCLOSED");
+  const r = mulberry(seedOf("k9:"+key));
+
+  /* zone: first matching keyword route wins, else weighted prior */
+  let zoneName = null;
+  for(const t of tags){ if(KW_ZONE[t]){ zoneName = KW_ZONE[t]; break; } }
+  if(!zoneName) zoneName = wpick(r, ZONES, ZONE_W);
+  const zone = zoneByName.get(zoneName);
+  const dz = doodleByName.get(zoneName);
+
+  /* breed: doodle-lean for big accounts + doodle-dense zones */
+  const doodleLean = (fc>80000?3:1) + (dz && dz.pct>3 ? 2:0);
+  const breedPool = [...DOODLES, ...STATUS_BREEDS, zone?zone.top_breed:"Chihuahua", zone?zone.distinctive_breed:"Chihuahua Mix"];
+  const breedW    = [...DOODLES.map(()=>doodleLean), ...STATUS_BREEDS.map(()=>2), 1.5, 2.5];
+  const breed = wpick(r, breedPool, breedW);
+  const isDoodle = DOODLES.includes(breed) || /oodle|poo/i.test(breed);
+
+  /* name: themed by tags where possible */
+  let namePool = NAME_POOL_TOP, nameWhy = "drawn from the registry's top-30 name table";
+  if(tags.includes("crypto")||tags.includes("web3")){ namePool=THEMES["Big dog energy"]||namePool; nameWhy="'Big dog energy' name cluster — the registry's own taxonomy"; }
+  else if(tags.includes("coffee")||tags.includes("pizza")){ namePool=THEMES["Straight off the menu"]||namePool; nameWhy="'Straight off the menu' name cluster (Miso ×34, Tofu ×32…)"; }
+  else if(tags.includes("dad")||tags.includes("husband")||tags.includes("girl-dad")){ namePool=THEMES["On a first-name basis"]||namePool; nameWhy="'On a first-name basis' cluster — dogs named like uncles (Walter ×46, Kevin…)"; }
+  else if(tags.includes("marathon")||tags.includes("running")||tags.includes("climbing")){ namePool=THEMES["Born to misbehave"]||namePool; nameWhy="'Born to misbehave' cluster (Bandit, Scout-adjacent)"; }
+  else if(tags.includes("GP")||tags.includes("board-seats")||tags.includes("unicorn")){ namePool=THEMES["Royals"]||namePool; nameWhy="'Royals' name cluster (Princess, Duke, King, Duchess) — fits the cap table"; }
+  else if(r()<0.25){ namePool=THEMES["The bar tab"]||namePool; nameWhy="'The bar tab' cluster (Whiskey, Guinness, Pinot…)"; }
+  const name = pick(r, namePool);
+
+  /* coat: real distribution */
+  const coat = wpick(r, A.colors, A.colors.map(c=>c.n));
+  const age = 2 + Math.floor(r()*7);
+  const altered = r() < 0.865;
+  let conf = 71 + Math.floor(r()*24);
+  if(canine) conf = Math.min(98, conf+9);
+  if(!vc) conf = Math.max(51, conf-15);
+
+  /* basis lines */
+  const basis = [];
+  let i=1;
+  if(vc){
+    basis.push(`<span class="sn">[${i++}]</span><span>Subject present in the 9,658-account VC registry · ${fmt(fc)} followers${fc>100000?' — <span class="hot">apex-tier account, doodle prior raised</span>':''}.</span>`);
+  } else {
+    basis.push(`<span class="sn">[${i++}]</span><span>Subject <span class="hot">not found</span> in the 9,658-account VC registry — assessed on structure alone, confidence penalized −15.</span>`);
+  }
+  if(tags.length){
+    const shown = tags.filter(t=>t!=="CANINE-DISCLOSED").slice(0,5);
+    if(shown.length) basis.push(`<span class="sn">[${i++}]</span><span>Bio signal keywords on file: ${shown.map(t=>`<span class="hot">${t}</span>`).join(" · ")}.</span>`);
+  }
+  if(canine) basis.push(`<span class="sn">[${i++}]</span><span><span class="grn">SUBJECT SELF-DISCLOSES CANINE IN BIO.</span> Assessment upgraded; confidence +9. The desk thanks the subject for their cooperation.</span>`);
+  if(zone){
+    basis.push(`<span class="sn">[${i++}]</span><span>Assessed territory <b style="color:var(--paper)">${zoneName}</b> — ${fmt(zone.dogs)} licensed dogs; distinctive breed ${zone.distinctive_breed} (lift ${zone.distinctive_lift}×).</span>`);
+  }
+  if(dz && isDoodle){
+    const elevated = dz.one_in < 35;
+    basis.push(`<span class="sn">[${i++}]</span><span>Doodle density in ${zoneName}: <span class="hot">1 in ${dz.one_in}</span> vs 1-in-43 citywide${elevated ? " — the model barely had a choice" : " — near base rate; the doodle is a personal choice"}.</span>`);
+  }
+  basis.push(`<span class="sn">[${i++}]</span><span>Name '${name}' ${nameWhy}${nameCount.get(name)?` — <span class="hot">${nameCount.get(name)} real dogs</span> on file share it`:""}.</span>`);
+  basis.push(`<span class="sn">[${i++}]</span><span>Coat '${coat.color}' at base rate ${(coat.n/51379*100).toFixed(1)}%; altered status per the citywide 86.5% prior.</span>`);
+
+  return { key, vc, zoneName, zone, breed, name, coat, age, altered, conf, basis, canine, fc };
+}
+
+function render(a){
+  $("#c-handle").textContent = a.vc ? a.vc[0] : a.key;
+  $("#c-name").textContent = a.vc ? "· "+a.vc[1] : "";
+  $("#c-reg").innerHTML = a.vc ? `REGISTRY <span class="v" style="color:var(--green)">MATCH</span> · <span class="v tnum">${fmt(a.fc)}</span> FOLLOWERS` : `REGISTRY <span class="v" style="color:var(--stamp2)">NO MATCH</span> · CIVILIAN RUN`;
+  $("#ref").textContent = "· REF K9-"+String(seedOf(a.key)%10000).padStart(4,"0");
+  $("#verdict").innerHTML = [
+    { l:"ASSESSED BREED", v:a.breed, s: DOODLES.includes(a.breed) ? "doodle bloc — rising 3× since 2017" : "per census priors" },
+    { l:"ASSESSED NAME", v:a.name, s: nameCount.get(a.name)? `${nameCount.get(a.name)} real ${a.name}s on file` : "long-tail name" },
+    { l:"TERRITORY", v:a.zoneName, s: a.zone? `${fmt(a.zone.dogs)} dogs in zone` : "modeled" },
+    { l:"VITALS", v:`<span class="sw" style="background:${a.coat.hex}"></span>${a.coat.color} · ${a.age} yrs`, s: a.altered? "altered (86.5% prior)" : "intact (13.5% tail)" },
+  ].map(c=>`<div class="vcell"><div class="cl">${c.l}</div><div class="cv">${c.v}</div><div class="cs">${c.s}</div></div>`).join("");
+  const pron = a.altered ? "" : " unneutered";
+  $("#c-assess").innerHTML = `We assess that @${a.vc?a.vc[0]:a.key} keeps a <b>${a.age}-year-old${pron} ${a.coat.color.toLowerCase()} ${a.breed}</b> named <span class="amb">${a.name}</span>, holding territory in <b>${a.zoneName}</b>${a.canine? " — an assessment the subject's own bio all but confesses to" : ""}.`;
+  $("#c-basis").innerHTML = a.basis.map(b=>`<li>${b}</li>`).join("");
+  $("#confnum").textContent = a.conf+"%";
+  $("#card").classList.add("show");
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{ $("#conffill").style.width = a.conf+"%"; }));
+  history.replaceState(null,"","#"+a.key);
+}
+
+let rerunSalt = 0;
+function run(handleRaw){
+  const h = handleRaw.trim().replace(/^@/,"");
+  if(!h) return;
+  $("#conffill").style.width = "0";
+  const a = assess(rerunSalt? h+":"+rerunSalt : h);
+  /* keep registry identity of the true handle even when salted */
+  const trueKey = h.toLowerCase();
+  a.key = trueKey; a.vc = V[trueKey]||null;
+  render(a);
+}
+$("#go").addEventListener("click", ()=>{ rerunSalt=0; run($("#q").value); });
+$("#q").addEventListener("keydown", e=>{ if(e.key==="Enter"){ rerunSalt=0; run($("#q").value); $("#sugg").classList.remove("open"); } });
+$("#rerun").addEventListener("click", ()=>{ rerunSalt++; run($("#q").value || $("#c-handle").textContent); });
+
+/* suggestions */
+const KEYS = Object.keys(V);
+$("#q").addEventListener("input", ()=>{
+  const q = $("#q").value.trim().toLowerCase().replace(/^@/,"");
+  const box = $("#sugg");
+  if(q.length<2){ box.classList.remove("open"); return; }
+  const hits = [];
+  for(const k of KEYS){ if(k.startsWith(q)){ hits.push(V[k]); if(hits.length>=12) break; } }
+  if(!hits.length){ box.classList.remove("open"); return; }
+  hits.sort((a,b)=>b[2]-a[2]);
+  box.innerHTML = hits.map(h=>`<a data-h="${h[0]}"><span>@${h[0]} <span style="color:var(--dim)">· ${h[1]}</span></span><span class="fc tnum">${fmt(h[2])}</span></a>`).join("");
+  box.classList.add("open");
+  box.querySelectorAll("a").forEach(el=>el.addEventListener("mousedown", e=>{ e.preventDefault(); $("#q").value=el.dataset.h; box.classList.remove("open"); rerunSalt=0; run(el.dataset.h); }));
+});
+$("#q").addEventListener("blur", ()=>setTimeout(()=>$("#sugg").classList.remove("open"),150));
+
+/* quick chips: seeded selection of recognizable + canine-disclosed accounts */
+(function(){
+  const all = Object.values(V).sort((a,b)=>b[2]-a[2]);
+  const canine = all.filter(v=>v[3].includes("CANINE-DISCLOSED")).slice(0,40);
+  const picks = [...all.slice(5,40).filter((_,idx)=>idx%7===0).slice(0,4), ...canine.filter((_,idx)=>idx%9===0).slice(0,2)];
+  $("#quick").insertAdjacentHTML("beforeend", picks.map(p=>`<span class="qchip" data-h="${p[0]}">@${p[0]}${p[3].includes("CANINE-DISCLOSED")?' 🐕':''}</span>`).join(""));
+  document.querySelectorAll(".qchip").forEach(el=>el.addEventListener("click", ()=>{ $("#q").value=el.dataset.h; rerunSalt=0; run(el.dataset.h); }));
+})();
+
+/* deep link */
+if(location.hash.length>1){ const h=decodeURIComponent(location.hash.slice(1)); $("#q").value=h; run(h); }
+</script>
+</body>
+</html>
