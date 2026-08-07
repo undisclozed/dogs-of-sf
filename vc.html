@@ -6,6 +6,7 @@
 <title>SIL // K9 DESK — VC Dog Attribution</title>
 <meta name="description" content="Type a VC's handle. Receive their statistically assessed dog. Satire, powered by real San Francisco dog-census distributions." />
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🐕</text></svg>" />
+<script>try{if(localStorage.getItem("k9-theme")==="light")document.documentElement.setAttribute("data-theme","light");}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
@@ -19,6 +20,14 @@
     --stamp:#d94b3a; --stamp2:#ff6a58; --green:#46c98b; --cyan:#45b6c7; --violet:#9a7bff;
     --mono:"IBM Plex Mono", ui-monospace, monospace; --serif:"Newsreader", Georgia, serif;
   }
+  :root[data-theme="light"]{
+    color-scheme: light;
+    --bg:#f4f2ec; --surface:#eae7dd; --panel:#fdfcf8; --panel2:#fffefb; --inset:#e9e5da;
+    --line:#d8d2c4; --line2:#c3bcaa; --line3:#a79e8b;
+    --dim:#8b8474; --mid:#635d50; --ink:#2b2924; --paper:#1b1916; --paper2:#403c34;
+    --amber:#a86300; --amber2:#c47a05; --amberdim:#d9bd84;
+    --stamp:#b3311f; --stamp2:#8d2413; --green:#1c7548; --cyan:#196a78; --violet:#56399f;
+  }
   *{ box-sizing:border-box; -webkit-font-smoothing:antialiased; }
   html,body{ margin:0; padding:0; }
   body{
@@ -30,6 +39,30 @@
       linear-gradient(180deg,#0a0b0e 0%, #08090b 100%);
     color:var(--ink); font-family:var(--mono); font-size:13px; line-height:1.5;
   }
+  :root[data-theme="light"] body{
+    background-image:
+      radial-gradient(1100px 620px at 8% -6%, rgba(168,99,0,0.07), transparent 60%),
+      radial-gradient(900px 560px at 100% 0%, rgba(179,49,31,0.05), transparent 55%),
+      radial-gradient(1200px 800px at 50% 120%, rgba(25,106,120,0.05), transparent 60%),
+      linear-gradient(180deg,#f6f4ee 0%, #eeebe3 100%);
+  }
+  :root[data-theme="light"] .scan::before{
+    background: repeating-linear-gradient(0deg, rgba(0,0,0,0.02) 0px, rgba(0,0,0,0.02) 1px, transparent 1px, transparent 3px);
+    mix-blend-mode:multiply;
+  }
+  :root[data-theme="light"] .vignette{ box-shadow: inset 0 0 220px 50px rgba(120,110,90,0.10); }
+  :root[data-theme="light"] ::selection{ background:var(--amber); color:#fff; }
+  :root[data-theme="light"] .card,
+  :root[data-theme="light"] .fig{ background:linear-gradient(180deg,var(--panel2),var(--panel)); box-shadow:0 1px 2px rgba(80,72,55,.05); }
+  :root[data-theme="light"] .searchbox button{ color:#fff; }
+  :root[data-theme="light"] .callout .cv{ text-shadow:none !important; }
+  :root[data-theme="light"] .status-l .dot{ box-shadow:0 0 6px rgba(28,117,72,.6); }
+  .themebtn{
+    font-family:var(--mono); font-size:10px; letter-spacing:.14em; color:var(--mid);
+    background:transparent; border:1px solid var(--line2); padding:3px 9px; cursor:pointer;
+    display:inline-flex; align-items:center; gap:6px; transition:color .14s, border-color .14s;
+  }
+  .themebtn:hover{ color:var(--amber); border-color:var(--amberdim); }
   ::selection{ background:var(--amber); color:#0a0b0e; }
   a{ color:inherit; text-decoration:none; }
   .scan::before{
@@ -223,6 +256,7 @@
   <div class="status-r">
     <a href="#research">THE RESEARCH</a>
     <a href="/">THE CENSUS</a>
+    <button class="themebtn" id="themeBtn" aria-label="Toggle light and dark mode"><span id="themeIcon">☀</span><span id="themeLbl">LIGHT</span></button>
   </div>
 </div>
 
@@ -231,7 +265,7 @@
     <div class="mast-stamp">SATIRE<small>MODELED · NOT RECORDS</small></div>
     <div class="eyebrow">CANINE ATTRIBUTION DESK · <b>PRIORITY: FRIVOLOUS</b> · REGISTRY n=9,658 VC ACCOUNTS</div>
     <h1 class="title">Which Dog Does <em>Your VC</em> Have?</h1>
-    <p class="dek">San Francisco's dog-license file names no owners. So this desk does what any responsible intelligence shop would do: it <b style="color:var(--paper)">models</b> one. Enter a venture capitalist's X handle; receive their assessed dog, drawn from the real distributions of 51,379 licensed San Francisco dogs.</p>
+    <p class="dek">San Francisco's dog-license file names no owners. So this desk does what any responsible intelligence shop would do and <b style="color:var(--paper)">models</b> one. Enter a venture capitalist's X handle, receive their assessed dog, drawn from the real distributions of 51,379 licensed San Francisco dogs.</p>
   </header>
 
   <div class="deskrow">
@@ -276,14 +310,14 @@
   </div>
 
   <div class="method">
-    <b>METHOD.</b> Subject registry: 9,658 investor accounts from our X archive; bios reduced to signal keywords. Dog priors: the real Dogs-of-SF census — breed shares, neighborhood distinctiveness lifts, doodle density (citywide 1-in-43, Marina 1-in-22), coat distribution, name table, 86.5% altered rate. A deterministic model seeded by the handle maps subject signals onto these distributions. It is exactly as scientific as it sounds. Aggregates credit <a href="https://thedogsofsf.com">thedogsofsf.com</a> (@rmcentush). No per-dog or per-owner records exist here; the only real facts about the subject are the bio keywords quoted in the basis.
+    <b>METHOD.</b> Subject registry: 9,658 investor accounts from our X archive, bios reduced to signal keywords. Dog priors: the real Dogs-of-SF census, meaning breed shares, neighborhood distinctiveness lifts, doodle density (citywide 1-in-43, Marina 1-in-22), coat distribution, the name table and the 86.5% altered rate. A deterministic model seeded by the handle maps subject signals onto those distributions. It is as scientific as it sounds. Aggregates credit <a href="https://thedogsofsf.com">thedogsofsf.com</a> (@rmcentush). We hold no per-dog or per-owner records; the only real facts about any subject are the bio keywords quoted in the basis.
   </div>
 
   <!-- ================= SUPPORTING RESEARCH — THE DOGS OF SAND HILL ROAD ================= -->
   <div class="divider" id="research">
     <div class="dv-eyebrow">SUPPORTING RESEARCH · <b>PRIORITY: UNSERIOUS</b> · K9 DESK × ALT-DATA DESK</div>
     <h2 class="dv-t">The Dogs of <em>Sand Hill Road</em></h2>
-    <p class="dv-dek">The desk's underlying market-structure read: San Francisco's 51,379 licensed dogs, cross-referenced against the city's venture-capital habitat. The dog statistics below are <b style="color:var(--paper)">real</b>. Every investment conclusion drawn from them is <b style="color:var(--paper)">fake</b>. This is the joke.</p>
+    <p class="dv-dek">The desk's underlying market-structure read: San Francisco's 51,379 licensed dogs, cross-referenced against the city's venture-capital habitat. The dog statistics below are <b style="color:var(--paper)">real</b>. Every investment conclusion we draw from them is <b style="color:var(--paper)">fake</b>. That is the joke.</p>
   </div>
 
   <section class="sec">
@@ -304,9 +338,9 @@
 
     <div class="twocol">
       <div class="prose">
-        <p class="lead">Every venture firm claims a proprietary signal. Ours is a dog. Specifically: the share of a neighborhood's licensed dogs that are poodle crosses — the <span class="amb">Doodle Density Index</span> — which we assess to be the single most legible public marker of venture-capital habitat in San Francisco.<sup>1</sup></p>
-        <p>The mechanism is intuitive and therefore suspicious. The doodle is a <b>designed asset</b>: hypoallergenic, brand-safe, photogenic in a Patagonia vest, and acquired at a seed-round premium. Where doodles concentrate, so does capital that thinks of itself the same way.</p>
-        <p>Since 2017 the Goldendoodle's share of new licenses has grown <b>163%</b> — real figure — a growth curve that would clear any partner meeting. The Chihuahua, the city's actual incumbent, has shed 220 basis points over the same window. The market, as ever, rotates out of value and into <span class="amb">story</span>.</p>
+        <p class="lead">Every venture firm claims a proprietary signal. Ours is a dog: the share of a neighborhood's licensed dogs that are poodle crosses, which we call the <span class="amb">Doodle Density Index</span> and assess to be the most legible public marker of venture-capital habitat in San Francisco.<sup>1</sup></p>
+        <p>The mechanism is intuitive and therefore suspicious. The doodle is a <b>designed asset</b>: hypoallergenic, brand-safe, photogenic in a Patagonia vest, acquired at a seed-round premium. Where doodles concentrate, so does capital that thinks of itself the same way.</p>
+        <p>Since 2017 the Goldendoodle's share of new licenses has grown <b>163%</b>, a real figure, and a growth curve that would clear any partner meeting. The Chihuahua, this city's actual incumbent, shed 220 basis points over the same window. The market rotates out of value and into <span class="amb">story</span>.</p>
       </div>
       <div class="fig" data-draw="doodle">
         <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
@@ -335,9 +369,9 @@
         <div class="fig-cap"><b>Fig. 3</b> — Real purebred share of licensed dogs. The desk reads this as an LP-alignment metric. The desk is not allowed to manage money.</div>
       </div>
       <div class="prose">
-        <p>Purebred share falls on a clean 14-point gradient from <b>SoMa / Embarcadero (71.5%)</b> down to <b>Mission / Bernal Heights (57.6%)</b> — real numbers, and the tidiest socioeconomic contour in the whole registry.<sup>2</sup></p>
-        <p>Our reading: purebred share tracks <span class="amb">preference for pedigree</span> — of dogs, founders, and universities alike. The zones that buy the papered dog are the zones that ask which accelerator you did. The Mission, holding the city's mutts, remains the last <b>open-source</b> neighborhood.</p>
-        <p>We flag the <b>Presidio (70.3%)</b> as the anomaly worth watching: national parkland with a purebred rate rivaling SoMa's. Something moved in. It wears a fleece.<sup>3</sup></p>
+        <p>Purebred share falls on a clean 14-point gradient from <b>SoMa / Embarcadero (71.5%)</b> down to <b>Mission / Bernal Heights (57.6%)</b>. Real numbers, and the tidiest socioeconomic contour in the whole registry.<sup>2</sup></p>
+        <p>We read purebred share as a <span class="amb">preference for pedigree</span> that covers dogs, founders and universities alike. The zones that buy the papered dog are the zones that ask which accelerator you did. The Mission holds the city's mutts and remains its last <b>open-source</b> neighborhood.</p>
+        <p>We flag the <b>Presidio (70.3%)</b> as the anomaly worth watching: national parkland with a purebred rate rivaling SoMa's. Something moved in, and it wears a fleece.<sup>3</sup></p>
       </div>
     </div>
   </section>
@@ -346,9 +380,9 @@
     <div class="sec-h"><span class="sec-n">03</span><h2 class="sec-t">Named Partners</h2><span class="sec-rule"></span></div>
     <div class="twocol">
       <div class="prose">
-        <p>The registry's name table doubles as a cap table. <b>Atlas</b> (×26 real dogs on file) is already a fund. <b>Bear</b> (×134) is the city's only disclosed bear thesis. <b>Whiskey</b> (×42), <b>Pinot</b>, and <b>Guinness</b> constitute the liquid-assets desk, and <b>Moose</b> (×85) is clearly the operating partner nobody questions.<sup>4</sup></p>
-        <p>We note with respect that <b>2 dogs</b> in San Francisco are licensed as <span class="amb">Emperor Norton</span> — self-appointed, zero AUM, beloved by all. The most honest fund structure in the city.</p>
-        <p>And somewhere in this city, a dog named <b>Sir Archibald the Noodle</b> — one of one, a genuine license record — waits for his Series A. This desk has soft-circled.</p>
+        <p>The registry's name table doubles as a cap table. <b>Atlas</b> (×26 real dogs on file) is already a fund. <b>Bear</b> (×134) is the city's only disclosed bear thesis. <b>Whiskey</b> (×42), <b>Pinot</b> and <b>Guinness</b> run the liquid-assets desk, and <b>Moose</b> (×85) is the operating partner nobody questions.<sup>4</sup></p>
+        <p>We note with respect that <b>2 dogs</b> in San Francisco are licensed as <span class="amb">Emperor Norton</span>: self-appointed, zero AUM, beloved by all. The most honest fund structure in the city.</p>
+        <p>And somewhere in this city a dog named <b>Sir Archibald the Noodle</b>, one of one, a genuine license record, waits for his Series A. This desk has soft-circled.</p>
       </div>
       <div class="fig">
         <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
@@ -364,7 +398,7 @@
   <section class="sec">
     <div class="sec-h"><span class="sec-n">04</span><h2 class="sec-t">Assessment</h2><span class="sec-rule"></span></div>
     <div class="prose" style="max-width:none">
-      <p style="max-width:72ch">We assess with <b style="color:var(--green)">high confidence</b> that San Francisco's dogs constitute a better-behaved capital allocation system than its venture industry: 86.5% altered (real), 100% good (verified), zero management fees (assessed). The doodle bloc's 3× share growth is the only up-and-to-the-right curve on this page that involves no forward-looking statements.</p>
+      <p style="max-width:72ch">We assess with <b style="color:var(--green)">high confidence</b> that San Francisco's dogs run a better-behaved capital allocation system than its venture industry: 86.5% altered (real), 100% good (verified), zero management fees (assessed). The doodle bloc's 3× share growth is the only up-and-to-the-right curve on this page that carries no forward-looking statements.</p>
       <p style="max-width:72ch">For the underlying (real) census of all 51,379 dogs, see <a href="/" style="color:var(--cyan);border-bottom:1px dotted var(--line3)">The Dogs of San Francisco</a>. To price your own position in this market, <a href="#top" style="color:var(--cyan);border-bottom:1px dotted var(--line3)">return to the desk</a>.</p>
       <div class="pullquote" style="max-width:72ch">
         <div class="q">"Past doodle performance does not guarantee future doodles. All dogs are good dogs. Nothing else in this document is true."</div>
@@ -387,6 +421,24 @@
 const $ = (s,r=document)=>r.querySelector(s);
 const A = window.AGG, V = window.VCS;
 const fmt = n => n.toLocaleString("en-US");
+
+/* ===================== THEME ===================== */
+(function(){
+  if(localStorage.getItem("k9-theme")==="light") document.documentElement.setAttribute("data-theme","light");
+  const btn=$("#themeBtn"), ic=$("#themeIcon"), lb=$("#themeLbl");
+  function sync(){
+    const light = document.documentElement.getAttribute("data-theme")==="light";
+    ic.textContent = light ? "☾" : "☀";
+    lb.textContent = light ? "DARK" : "LIGHT";
+  }
+  sync();
+  btn.addEventListener("click", ()=>{
+    const light = document.documentElement.getAttribute("data-theme")==="light";
+    if(light){ document.documentElement.removeAttribute("data-theme"); localStorage.setItem("k9-theme","dark"); }
+    else { document.documentElement.setAttribute("data-theme","light"); localStorage.setItem("k9-theme","light"); }
+    sync();
+  });
+})();
 
 /* deterministic PRNG from handle */
 function seedOf(str){ let h=2166136261>>>0; for(const c of str){ h^=c.charCodeAt(0); h=Math.imul(h,16777619)>>>0; } return h; }

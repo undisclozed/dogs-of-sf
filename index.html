@@ -6,6 +6,7 @@
 <title>SIL // BRIEF — The Dogs of San Francisco</title>
 <meta name="description" content="82,070 license events. 51,379 dogs. 412 breeds. 13,525 names. A canine census brief on San Francisco's dogs, built from public records." />
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🐕</text></svg>" />
+<script>try{if(localStorage.getItem("k9-theme")==="light")document.documentElement.setAttribute("data-theme","light");}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
@@ -38,6 +39,32 @@
     --mono: "IBM Plex Mono", ui-monospace, monospace;
     --serif: "Newsreader", Georgia, serif;
   }
+  /* ===================== LIGHT MODE — WARM PAPER LADDER ===================== */
+  :root[data-theme="light"]{
+    color-scheme: light;
+    --bg:      #f4f2ec;
+    --surface: #eae7dd;
+    --panel:   #fdfcf8;
+    --panel2:  #fffefb;
+    --inset:   #e9e5da;
+    --line:    #d8d2c4;
+    --line2:   #c3bcaa;
+    --line3:   #a79e8b;
+    --dim:     #8b8474;
+    --mid:     #635d50;
+    --ink:     #2b2924;
+    --paper:   #1b1916;
+    --paper2:  #403c34;
+    --amber:   #a86300;
+    --amber2:  #c47a05;
+    --amberdim:#d9bd84;
+    --stamp:   #b3311f;
+    --stamp2:  #8d2413;
+    --green:   #1c7548;
+    --greendim:#8cbfa5;
+    --cyan:    #196a78;
+    --violet:  #56399f;
+  }
   *{ box-sizing:border-box; -webkit-font-smoothing:antialiased; }
   html{ scrollbar-color: var(--line2) var(--bg); scroll-behavior:smooth; }
   html,body{ margin:0; padding:0; }
@@ -54,6 +81,62 @@
     font-size:13px;
     line-height:1.5;
   }
+  :root[data-theme="light"] body{
+    background-image:
+      radial-gradient(1100px 620px at 8% -6%, rgba(168,99,0,0.07), transparent 60%),
+      radial-gradient(900px 560px at 100% 0%, rgba(179,49,31,0.05), transparent 55%),
+      radial-gradient(1200px 800px at 50% 120%, rgba(25,106,120,0.05), transparent 60%),
+      linear-gradient(180deg,#f6f4ee 0%, #eeebe3 100%);
+  }
+  /* light-mode overlay + surface corrections */
+  :root[data-theme="light"] .scan::before{
+    background: repeating-linear-gradient(0deg, rgba(0,0,0,0.02) 0px, rgba(0,0,0,0.02) 1px, transparent 1px, transparent 3px);
+    mix-blend-mode:multiply;
+  }
+  :root[data-theme="light"] .scan::after{ opacity:.025; }
+  :root[data-theme="light"] .vignette{ box-shadow: inset 0 0 220px 50px rgba(120,110,90,0.10); }
+  :root[data-theme="light"] ::selection{ background: var(--amber); color:#fff; }
+  :root[data-theme="light"] .fig{ background: linear-gradient(180deg,var(--panel2),var(--panel)); box-shadow: 0 1px 2px rgba(80,72,55,.05); }
+  :root[data-theme="light"] .redact{
+    background-image: repeating-linear-gradient(90deg,#cfc8b8 0 6px,#c0b8a5 6px 12px);
+    box-shadow: inset 0 0 0 1px rgba(0,0,0,.08);
+  }
+  :root[data-theme="light"] .redact::after{ color:#6f6959; }
+  :root[data-theme="light"] .redact.revealed{ background: rgba(168,99,0,.12); box-shadow: inset 0 0 0 1px rgba(168,99,0,.4); text-shadow:none; }
+  :root[data-theme="light"] .segtog button.active{ color:#fff; }
+  :root[data-theme="light"] .callout .cv{ text-shadow:none !important; }
+  :root[data-theme="light"] .status-l .dot,
+  :root[data-theme="light"] .tk-lab .dot{ box-shadow:0 0 6px rgba(28,117,72,.6); }
+
+  /* companion-desk promo */
+  .promo{
+    position:relative; display:flex; align-items:center; gap:18px; flex-wrap:wrap;
+    margin:24px 0 4px; padding:18px 20px;
+    background:linear-gradient(100deg, rgba(255,176,0,.10), rgba(255,176,0,.03) 45%, transparent);
+    border:1px solid var(--amberdim); cursor:pointer;
+    transition: border-color .16s, background .16s, transform .16s;
+  }
+  .promo:hover{ border-color:var(--amber); transform:translateY(-1px); background:linear-gradient(100deg, rgba(255,176,0,.16), rgba(255,176,0,.05) 45%, transparent); }
+  .promo-ic{ font-size:34px; line-height:1; flex:none; }
+  .promo-txt{ flex:1; min-width:240px; display:grid; gap:5px; }
+  .promo-lab{ font-size:9px; letter-spacing:.26em; color:var(--amber); font-weight:600; }
+  .promo-t{ font-family:var(--serif); font-size:clamp(19px,2vw,25px); color:var(--paper); line-height:1.15; }
+  .promo-t em{ font-style:italic; color:var(--amber); }
+  .promo-s{ font-size:11.5px; color:var(--mid); line-height:1.5; max-width:66ch; }
+  .promo-cta{
+    flex:none; font-size:10.5px; letter-spacing:.16em; font-weight:600; color:#0a0b0e;
+    background:linear-gradient(90deg,var(--amber2),var(--amber)); padding:10px 16px; white-space:nowrap;
+  }
+  :root[data-theme="light"] .promo-cta{ color:#fff; }
+  @media(max-width:720px){ .promo{ gap:12px; } .promo-cta{ width:100%; text-align:center; } }
+
+  /* theme toggle button */
+  .themebtn{
+    font-family:var(--mono); font-size:10px; letter-spacing:.14em; color:var(--mid);
+    background:transparent; border:1px solid var(--line2); padding:3px 9px; cursor:pointer;
+    display:inline-flex; align-items:center; gap:6px; transition:color .14s, border-color .14s;
+  }
+  .themebtn:hover{ color:var(--amber); border-color:var(--amberdim); }
   ::selection{ background: var(--amber); color:#0a0b0e; }
   a{ color:inherit; text-decoration:none; }
 
@@ -174,7 +257,8 @@
   /* ===================== BODY / BRIEF ===================== */
   .brief{ min-width:0; padding: 0 clamp(20px, 3vw, 64px); }
   .masthead{ padding: 34px 0 22px; border-bottom:1px solid var(--line2); position:relative; }
-  .eyebrow{ font-size:10px; letter-spacing:.32em; color:var(--dim); text-transform:uppercase; }
+  .eyebrow{ font-size:10px; letter-spacing:.32em; color:var(--dim); text-transform:uppercase; padding-right:250px; }
+  @media(max-width:920px){ .eyebrow{ padding-right:0; } }
   .eyebrow b{ color:var(--stamp2); font-weight:600; }
   h1.title{
     font-family:var(--serif); font-weight:500; color:var(--paper);
@@ -379,8 +463,8 @@
   <div class="status-l"><span class="dot"></span> SIL//BRIEF</div>
   <div class="purpose">One brief answers one question for dog people and data people: <b>who are the dogs of San Francisco — how many, what are they named, and where do they live.</b></div>
   <div class="status-r">
-    <a href="/vc" style="color:var(--mid);border-bottom:1px dotted var(--line3)">VC DOG DESK</a>
-    <span><span class="k">DESK</span> K9-CENSUS</span>
+    <a href="/vc" style="color:var(--amber);font-weight:600;border:1px solid var(--amberdim);padding:3px 9px;letter-spacing:.1em">🐕 VC DOG DESK →</a>
+    <button class="themebtn" id="themeBtn" aria-label="Toggle light and dark mode"><span id="themeIcon">☀</span><span id="themeLbl">LIGHT</span></button>
     <span><span class="k">SNAP</span> <span id="snap">2026-08-07</span></span>
     <span><span class="k">UTC</span> <span id="clock" class="tnum">--:--:--</span></span>
     <span style="color:var(--green)">●</span>
@@ -457,7 +541,7 @@
       <div class="mast-stamp">DECLASSIFIED<small>ALL DOGS GOOD / NO EXCEPTIONS</small></div>
       <div class="eyebrow">CANINE CENSUS BRIEF · <b>PRIORITY: DELIGHTFUL</b> · SF ACC / PUBLIC RECORDS</div>
       <h1 class="title">The Dogs of <em>San Francisco</em></h1>
-      <p class="dek">A decade of San Francisco dog-license records — <b style="color:var(--paper)">82,070 license events</b> deduplicated to <b style="color:var(--paper)">51,379 individual dogs</b> — read the way an intelligence desk would read any registry: population, names, breeds, territory, coats, and elders. Cats are <b style="color:var(--paper)">out of scope</b>.</p>
+      <p class="dek">A decade of San Francisco dog-license records: <b style="color:var(--paper)">82,070 license events</b>, deduplicated to <b style="color:var(--paper)">51,379 individual dogs</b>, read the way an intelligence desk reads any registry. Population, names, breeds, territory, coats, elders. Cats are <b style="color:var(--paper)">out of scope</b>.</p>
       <div class="mast-meta mono">
         <span>MODEL <span class="v">license-event dedup → unique dogs</span></span>
         <span>UNITS <span class="v">dogs · licenses · %</span></span>
@@ -465,6 +549,18 @@
         <span>NAMES ON FILE <span class="v tnum">13,525 distinct</span></span>
       </div>
     </header>
+
+    <!-- COMPANION DESK PROMO -->
+    <a href="/vc" class="promo">
+      <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+      <span class="promo-ic">🐕</span>
+      <span class="promo-txt">
+        <span class="promo-lab">// COMPANION DESK · SATIRE</span>
+        <span class="promo-t">Which dog does <em>your VC</em> have?</span>
+        <span class="promo-s">Type any investor's handle and this census will model their dog: breed, name, neighborhood, coat, and a confidence score. 9,658 handles on file.</span>
+      </span>
+      <span class="promo-cta">OPEN THE DESK →</span>
+    </a>
 
     <!-- §1 EXECUTIVE SUMMARY -->
     <section class="sec" id="s1">
@@ -480,8 +576,8 @@
 
       <div class="twocol">
         <div class="prose">
-          <p class="lead">San Francisco keeps a ledger of its dogs, and the ledger is glorious. Over the last decade the city recorded <b>82,070 dog-license events</b> covering <b>51,379 individual dogs</b> across <b>412 breeds</b>, <b>13,525 distinct names</b>, and <b>26 zip-code zones</b>.<sup>1</sup> This brief reads that registry end to end.</p>
-          <p>Three findings dominate. First, the name market has a ruling dynasty: <span class="redact" tabindex="0" data-secret="Luna — 448 dogs">a single name</span> has held the #1 slot in seven of the last eight years, interrupted only by the <span class="amb">Bella interregnum of 2019</span>.<sup>2</sup> Second, the breed market is mid-realignment — the Chihuahua incumbency is eroding while the poodle-cross bloc <b>nearly tripled</b> its share since 2017. Third, licensing captures only <span class="amb">about half</span> of the city's estimated new dogs each year: the registry is a census with a shadow population.</p>
+          <p class="lead">San Francisco keeps a ledger of its dogs. Over the last decade the city recorded <b>82,070 dog-license events</b> covering <b>51,379 individual dogs</b> across <b>412 breeds</b>, <b>13,525 distinct names</b>, and <b>26 zip-code zones</b>.<sup>1</sup> This brief reads that registry end to end.</p>
+          <p>The name market has a ruling dynasty: <span class="redact" tabindex="0" data-secret="Luna — 448 dogs">a single name</span> has held the #1 slot in seven of the last eight years, interrupted once by the <span class="amb">Bella interregnum of 2019</span>.<sup>2</sup> The breed market is mid-realignment, with the Chihuahua incumbency eroding while the poodle-cross bloc <b>nearly tripled</b> its share since 2017. And licensing catches only <span class="amb">about half</span> of the city's estimated new dogs each year, which makes this a census with a shadow population.</p>
           <div class="tryhint mono"><b>TRY</b> · click any <span class="rd">█ REDACTED</span> figure to reveal it — or use "Declassify the dogs" in the left rail to open them all.</div>
         </div>
 
@@ -510,9 +606,9 @@
       <div class="sec-h"><span class="sec-n">02</span><h2 class="sec-t">The Census &amp; the Undercount</h2><span class="sec-rule"></span></div>
       <div class="twocol">
         <div class="prose">
-          <p>The registry is a compliance artifact, so it breathes with enforcement and habit. Licensed new dogs ran near <b>9,750 in 2017</b>, collapsed to <b>3,360 by 2022</b> as pandemic-era renewals lapsed, then recovered sharply to <b>7,123 in 2025</b> — the strongest year since the start of the file.<sup>1</sup></p>
-          <p>Set against the city's estimated real intake of <b>~14,200 new dogs a year</b>, licensing captures roughly <span class="amb">one dog in two</span>.<sup>3</sup> For comparison, San Francisco adds new dogs at about <b>twice the rate it adds human babies</b> — the puppies decisively out-recruit the newborns.</p>
-          <p>Seasonality is bureaucratic, not biological: license events peak in <b>March (8,500)</b> and trough in <b>November (5,425)</b>, tracking renewal cycles and the city's late-winter compliance mailers rather than any whelping season.<sup>1</sup></p>
+          <p>Owners license dogs when the city reminds them to, so the file tracks enforcement as much as it tracks dogs. Licensed new dogs ran near <b>9,750 in 2017</b>, fell to <b>3,360 by 2022</b> as pandemic-era renewals lapsed, then climbed back to <b>7,123 in 2025</b>, the strongest year since the file opens.<sup>1</sup></p>
+          <p>Set against the city's estimated real intake of <b>~14,200 new dogs a year</b>, licensing catches <span class="amb">one dog in two</span>.<sup>3</sup> San Francisco also adds new dogs at about <b>twice the rate it adds human babies</b>. The puppies out-recruit the newborns.</p>
+          <p>The seasonal swing comes from paperwork. License events peak in <b>March (8,500)</b> and bottom out in <b>November (5,425)</b>, tracking renewal cycles and the city's late-winter compliance mailers rather than any whelping season.<sup>1</sup></p>
         </div>
         <div class="fig" data-draw="funnel">
           <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
@@ -566,9 +662,9 @@
 
       <div class="twocol" style="margin-top:22px">
         <div class="prose">
-          <p><b>Luna</b> is the registry's ruling name: <b>448 dogs</b>, #1 every year since 2018 except 2019, when <span class="redact" tabindex="0" data-secret="Bella (65 dogs)">a rival</span> briefly took the crown. The name is also near-perfectly gendered — <span class="amb">99.8% female</span> — making it the most reliable single field in the file.<sup>2</sup></p>
-          <p>The risers are soft, two-syllable, and human: <b>Poppy</b>, <b>Ollie</b>, <b>Millie</b>, <b>Teddy</b>. The faders are the classic dog-names of an earlier city — <b>Buddy</b>, <b>Lucky</b>, <b>Buster</b>, <b>Riley</b> — each losing roughly half its share since 2017. San Francisco increasingly names its dogs like children, and its children like nobody.</p>
-          <p>Below the top of the table, the file dissolves into pure personality: <b>13,525 distinct names</b>, of which thousands appear exactly once.</p>
+          <p><b>Luna</b> is the registry's ruling name: <b>448 dogs</b>, #1 every year since 2018 except 2019, when <span class="redact" tabindex="0" data-secret="Bella (65 dogs)">a rival</span> took the crown. Owners give the name to female dogs <span class="amb">99.8%</span> of the time, which makes it the most predictable field in the file.<sup>2</sup></p>
+          <p>The risers are soft, two-syllable and human: <b>Poppy</b>, <b>Ollie</b>, <b>Millie</b>, <b>Teddy</b>. The faders are the dog-names of an earlier city, <b>Buddy</b>, <b>Lucky</b>, <b>Buster</b> and <b>Riley</b>, each down about half its share since 2017. Owners now pick from the same shortlist they use for children.</p>
+          <p>Below the top of the table sit <b>13,525 distinct names</b>, thousands of which appear once in ten years of records.</p>
         </div>
         <div class="fig">
           <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
@@ -598,8 +694,8 @@
 
       <div class="twocol" style="margin-top:22px">
         <div class="prose">
-          <p>The <b>Chihuahua</b> remains the incumbent — <b>3,502 dogs</b>, first in the census, first in the Mission — but its share of new licenses has slid from <b>8.1% to 5.9%</b> since 2017.<sup>1</sup> The beneficiaries are retrievers and everything crossed with a poodle: Poodle share up <b>2.55% → 4.34%</b>, Golden Retriever <b>1.74% → 3.49%</b>, Goldendoodle <b>0.78% → 2.05%</b>.</p>
-          <p>Mixes are <b>38.6%</b> of the file, and the registry's cross-breed field reads like a cocktail menu. The designer economy is a <span class="amb">poodle monoculture</span>: seven of the top ten recorded crosses have a poodle parent.<sup>4</sup></p>
+          <p>The <b>Chihuahua</b> remains the incumbent, <b>3,502 dogs</b>, first in the census and first in the Mission, but its share of new licenses has slid from <b>8.1% to 5.9%</b> since 2017.<sup>1</sup> Retrievers and poodle crosses took the difference: Poodle up <b>2.55% → 4.34%</b>, Golden Retriever <b>1.74% → 3.49%</b>, Goldendoodle <b>0.78% → 2.05%</b>.</p>
+          <p>Mixes are <b>38.6%</b> of the file, and the cross-breed field reads like a cocktail menu. Seven of the top ten recorded crosses have a poodle parent, which makes the designer economy a <span class="amb">poodle monoculture</span>.<sup>4</sup></p>
         </div>
         <div class="fig">
           <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
@@ -633,9 +729,9 @@
           <div class="fig-cap"><b>Fig. 8</b> — Sub-labels show each zone's statistically distinctive breed (highest lift vs citywide). Doodle view = share of zone's dogs that are poodle crosses.</div>
         </div>
         <div class="prose">
-          <p>The <b>Mission / Bernal Heights</b> zone is the capital of dog San Francisco: <b>4,636 dogs</b>, top breed Chihuahua, top name Luna, and a distinctive name of its own — <span class="amb">Canelo</span>, four times more common there than anywhere else.<sup>1</sup></p>
-          <p>Purebred share draws a clean gradient across the city: <b>SoMa / Embarcadero (71.5%)</b>, the Presidio and the Marina at the top; the Mission at the bottom (<b>57.6%</b>) — the southeast keeps the city's mutts.</p>
-          <p>The doodle map inverts it. Citywide, one dog in <b>43</b> is a poodle cross; in the <span class="redact" tabindex="0" data-secret="Marina / Cow Hollow — 1 in 22">doodle capital</span> it is one in 22, double the city rate.<sup>4</sup> Doodle density tracks the stroller belt with remarkable fidelity.</p>
+          <p><b>Mission / Bernal Heights</b> is the capital of dog San Francisco: <b>4,636 dogs</b>, top breed Chihuahua, top name Luna, plus a distinctive name of its own in <span class="amb">Canelo</span>, four times more common there than anywhere else.<sup>1</sup></p>
+          <p>Purebred share runs on a clean gradient. <b>SoMa / Embarcadero (71.5%)</b>, the Presidio and the Marina sit at the top; the Mission sits at the bottom with <b>57.6%</b>. The southeast keeps the city's mutts.</p>
+          <p>The doodle map runs the other way. Citywide, one dog in <b>43</b> is a poodle cross; in the <span class="redact" tabindex="0" data-secret="Marina / Cow Hollow — 1 in 22">doodle capital</span> it is one in 22.<sup>4</sup> The zones with the most doodles are the zones with the most strollers.</p>
         </div>
       </div>
     </section>
@@ -652,8 +748,8 @@
         </div>
         <div>
           <div class="prose">
-            <p>San Francisco's dogs are a city in grayscale with warm accents: <b>Black (26%)</b>, <b>White</b>, <b>Brown</b>, and <b>Tan</b> account for two of every three coats on file. The exotic tail is thin but proud — <b>753 merles</b>, <b>505 blues</b>, <b>71 ticked</b>.<sup>1</sup></p>
-            <p>Where the registry records two colors, the classic tuxedo dominates: <b>black &amp; white</b> is the city's favorite two-tone at <b>4,820 dogs</b>, ahead of brown &amp; white and black &amp; tan.</p>
+            <p>San Francisco's dogs come in grayscale with warm accents. <b>Black (26%)</b>, <b>White</b>, <b>Brown</b> and <b>Tan</b> account for two of every three coats on file. The exotic tail is thin: <b>753 merles</b>, <b>505 blues</b>, <b>71 ticked</b>.<sup>1</sup></p>
+            <p>Where the registry records two colors, the tuxedo wins. <b>Black &amp; white</b> is the city's favorite two-tone at <b>4,820 dogs</b>, ahead of brown &amp; white and black &amp; tan.</p>
           </div>
           <div class="fig" style="margin-top:6px">
             <span class="corner tl"></span><span class="corner br"></span>
@@ -678,8 +774,8 @@
           <div class="fig-cap"><b>Fig. 11</b> — Current age of dogs in recent records where age is on file. Few puppies are licensed at age 0; the file skews toward settled, middle-aged dogs.</div>
         </div>
         <div class="prose">
-          <p>The median dog on file is <b>six years old</b>, and <b>86.5%</b> are spayed or neutered — a compliance rate most human policy programs would envy. License terms split between the 1-year habit (<b>39,887</b>) and the 3-year commitment (<b>31,945</b>).<sup>1</sup></p>
-          <p>At the far end of the ledger live the elders: <b>45 dogs aged 16 or older</b>, nine of them 18+. The dean of the file is <span class="redact" tabindex="0" data-secret="Ernie — a 20-year-old black Chihuahua">the city's oldest licensed dog</span>, holding court in Potrero Hill / Dogpatch.<sup>5</sup> The elder table below is, statistically and morally, the most important figure in this brief.</p>
+          <p>The median dog on file is <b>six years old</b>, and <b>86.5%</b> are spayed or neutered, a compliance rate most public-health programs never reach. License terms split between the 1-year habit (<b>39,887</b>) and the 3-year commitment (<b>31,945</b>).<sup>1</sup></p>
+          <p>At the far end of the ledger sit the elders: <b>45 dogs aged 16 or older</b>, nine of them 18+. The dean of the file is <span class="redact" tabindex="0" data-secret="Ernie — a 20-year-old black Chihuahua">the city's oldest licensed dog</span>, holding court in Potrero Hill / Dogpatch.<sup>5</sup> Read the elder table below before anything else here.</p>
         </div>
       </div>
 
@@ -697,8 +793,8 @@
     <section class="sec" id="s8" style="border-bottom:0">
       <div class="sec-h"><span class="sec-n">08</span><h2 class="sec-t">Assessment &amp; Provenance</h2><span class="sec-rule"></span></div>
       <div class="prose" style="max-width:none">
-        <p style="max-width:74ch">We assess with <b style="color:var(--green)">high confidence</b> that the archetypal San Francisco dog is <span class="redact" tabindex="0" data-secret="a six-year-old spayed black Chihuahua named Luna, in the Mission">[REDACTED]</span> — and with equally high confidence that she is a very good girl. The registry's structural story is a city whose dog population is stable, aging, increasingly doodled, and named with steadily more human affection.</p>
-        <p style="max-width:74ch"><b>Provenance.</b> San Francisco publishes no row-level dog-license dataset: the city's own data inventory lists its Animal Care &amp; Control license tables as internal (Level 2–4, staff portal only). The underlying records became public through a Sunshine Ordinance request by the team behind <a href="https://thedogsofsf.com" style="color:var(--cyan);border-bottom:1px dotted var(--line3)">thedogsofsf.com</a>, whose published aggregate statistics this tribute re-reads. Their aggregate payload was retrieved <span class="amb">once</span>, on 2026-08-07; no per-dog records are held here, their API was not crawled, and their robots.txt was honored. A parallel records request for the raw file is drafted in this repository.</p>
+        <p style="max-width:74ch">We assess with <b style="color:var(--green)">high confidence</b> that the archetypal San Francisco dog is <span class="redact" tabindex="0" data-secret="a six-year-old spayed black Chihuahua named Luna, in the Mission">[REDACTED]</span>, and with equal confidence that she is a very good girl. The city's dog population holds steady, ages, doodles, and answers to names its owners might have given a child.</p>
+        <p style="max-width:74ch"><b>Provenance.</b> San Francisco publishes no row-level dog-license dataset. The city's own data inventory lists its Animal Care &amp; Control license tables as internal, Level 2–4, staff portal only. The underlying records reached the public through a Sunshine Ordinance request by the team behind <a href="https://thedogsofsf.com" style="color:var(--cyan);border-bottom:1px dotted var(--line3)">thedogsofsf.com</a>, whose published aggregate statistics this tribute re-reads. We pulled their aggregate payload <span class="amb">once</span>, on 2026-08-07. No per-dog records are held here, we did not crawl their API, and we honored their robots.txt. A records request for the raw file sits drafted in this repository.</p>
         <div class="pullquote" style="max-width:74ch">
           <div class="q">"Every register tells you what a city measures. This one tells you what it loves."</div>
           <div class="a">— Assessment · Bottom Line Up Front</div>
@@ -750,7 +846,7 @@
     <div class="mg">
       <div class="mg-lab">ANALYST NOTE</div>
       <div class="analyst">
-        The undercount is the lede for policy people; the Luna dynasty is the lede for everyone else. Recommend leading the client conversation with the 20-year-old Chihuahua in Potrero Hill, because that is what they will remember.
+        The undercount is the lede for policy people, the Luna dynasty for everyone else. Open the client conversation with the 20-year-old Chihuahua in Potrero Hill, because that is the part they will repeat.
         <span class="sig">— K9 DESK · SIL-K9-26·0807</span>
       </div>
     </div>
@@ -788,6 +884,27 @@ const $$ = (s,r=document)=>[...r.querySelectorAll(s)];
 const RM = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const A = window.AGG;
 const fmt = n => n.toLocaleString("en-US");
+const cssVar = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+
+/* ===================== THEME ===================== */
+(function(){
+  const saved = localStorage.getItem("k9-theme");
+  if(saved==="light") document.documentElement.setAttribute("data-theme","light");
+  const btn=$("#themeBtn"), ic=$("#themeIcon"), lb=$("#themeLbl");
+  function sync(){
+    const light = document.documentElement.getAttribute("data-theme")==="light";
+    ic.textContent = light ? "☾" : "☀";
+    lb.textContent = light ? "DARK" : "LIGHT";
+  }
+  sync();
+  btn.addEventListener("click", ()=>{
+    const light = document.documentElement.getAttribute("data-theme")==="light";
+    if(light){ document.documentElement.removeAttribute("data-theme"); localStorage.setItem("k9-theme","dark"); }
+    else { document.documentElement.setAttribute("data-theme","light"); localStorage.setItem("k9-theme","light"); }
+    sync();
+    drawGrowth(false); drawAges(false);
+  });
+})();
 
 /* ===================== TICKER ===================== */
 const TICKER_ITEMS = [
@@ -1029,17 +1146,17 @@ function drawGrowth(animate){
   const n=vals.length;
   const x = i => padL + (i/(n-1))*iW;
   const y = v => padT + iH - (v/yMax)*iH;
-  const C="#ffb000";
+  const C=cssVar("--amber"), GRID=cssVar("--line"), GRID2=cssVar("--line2"), LBL=cssVar("--dim"), GROUND=cssVar("--panel");
 
   let grid="";
   for(let g=0; g<=4; g++){
     const gy = padT + (g/4)*iH;
-    grid += `<line x1="${padL}" y1="${gy.toFixed(1)}" x2="${W-padR}" y2="${gy.toFixed(1)}" stroke="#202630" stroke-width="1" stroke-dasharray="2 6"/>`;
-    grid += `<text x="4" y="${(gy+3).toFixed(1)}" fill="#59626d" font-size="9" font-family="IBM Plex Mono">${((yMax*(1-g/4))/1000).toFixed(1)}k</text>`;
+    grid += `<line x1="${padL}" y1="${gy.toFixed(1)}" x2="${W-padR}" y2="${gy.toFixed(1)}" stroke="${GRID}" stroke-width="1" stroke-dasharray="2 6"/>`;
+    grid += `<text x="4" y="${(gy+3).toFixed(1)}" fill="${LBL}" font-size="9" font-family="IBM Plex Mono">${((yMax*(1-g/4))/1000).toFixed(1)}k</text>`;
   }
   const bx = x(HIST_END);
-  grid += `<line x1="${bx.toFixed(1)}" y1="${padT}" x2="${bx.toFixed(1)}" y2="${padT+iH}" stroke="#2c333d" stroke-width="1" stroke-dasharray="1 4"/>`;
-  grid += `<text x="${(bx+4).toFixed(1)}" y="${(padT+11)}" fill="#59626d" font-size="8.5" font-family="IBM Plex Mono" letter-spacing="1">YTD →</text>`;
+  grid += `<line x1="${bx.toFixed(1)}" y1="${padT}" x2="${bx.toFixed(1)}" y2="${padT+iH}" stroke="${GRID2}" stroke-width="1" stroke-dasharray="1 4"/>`;
+  grid += `<text x="${(bx+4).toFixed(1)}" y="${(padT+11)}" fill="${LBL}" font-size="8.5" font-family="IBM Plex Mono" letter-spacing="1">YTD →</text>`;
 
   const pathFor = (a,b)=>{ let d=""; for(let i=a;i<=b;i++){ d+=(i===a?"M":"L")+x(i).toFixed(1)+" "+y(vals[i]).toFixed(1)+" "; } return d.trim(); };
   const areaFor = (a,b)=> pathFor(a,b)+` L ${x(b).toFixed(1)} ${(padT+iH)} L ${x(a).toFixed(1)} ${(padT+iH)} Z`;
@@ -1050,11 +1167,11 @@ function drawGrowth(animate){
   g2 += `<path d="${pathFor(HIST_END,n-1)}" fill="none" stroke="${C}" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 5" opacity="0.7" style="filter:drop-shadow(0 0 5px ${C}70)"/>`;
   for(let i=0;i<n;i++){
     const isPartial = i>HIST_END;
-    g2 += `<circle cx="${x(i).toFixed(1)}" cy="${y(vals[i]).toFixed(1)}" r="${i===0||i===HIST_END?3.6:2.4}" fill="${isPartial?'#0a0b0e':C}" stroke="${C}" stroke-width="1.4" opacity="${isPartial?0.7:1}"/>`;
+    g2 += `<circle cx="${x(i).toFixed(1)}" cy="${y(vals[i]).toFixed(1)}" r="${i===0||i===HIST_END?3.6:2.4}" fill="${isPartial?GROUND:C}" stroke="${C}" stroke-width="1.4" opacity="${isPartial?0.7:1}"/>`;
   }
   const trough = vals.indexOf(Math.min(...vals.slice(0,HIST_END+1)));
   g2 += `<text x="${x(0).toFixed(1)}" y="${(y(vals[0])-10).toFixed(1)}" fill="${C}" font-size="11" font-family="IBM Plex Mono" text-anchor="start">${fmt(vals[0])}</text>`;
-  g2 += `<text x="${x(trough).toFixed(1)}" y="${(y(vals[trough])+20).toFixed(1)}" fill="#ff6a58" font-size="11" font-family="IBM Plex Mono" text-anchor="middle">${fmt(vals[trough])}</text>`;
+  g2 += `<text x="${x(trough).toFixed(1)}" y="${(y(vals[trough])+20).toFixed(1)}" fill="${cssVar("--stamp2")}" font-size="11" font-family="IBM Plex Mono" text-anchor="middle">${fmt(vals[trough])}</text>`;
   g2 += `<text x="${x(HIST_END).toFixed(1)}" y="${(y(vals[HIST_END])-12).toFixed(1)}" fill="${C}" font-size="12" font-family="IBM Plex Mono" text-anchor="middle" style="text-shadow:0 0 8px ${C}">${fmt(vals[HIST_END])}</text>`;
 
   const defs = `<defs><linearGradient id="gA" x1="0" x2="0" y1="0" y2="1">
@@ -1082,17 +1199,17 @@ function drawAges(animate){
   const n=vals.length;
   const x = i => padL + (i/(n-1))*iW;
   const y = v => padT + iH - (v/yMax)*iH;
-  const C="#45b6c7";
+  const C=cssVar("--cyan"), GRID=cssVar("--line"), LBL=cssVar("--dim"), AMB=cssVar("--amber");
 
   let grid="";
   for(let g=0; g<=4; g++){
     const gy = padT + (g/4)*iH;
-    grid += `<line x1="${padL}" y1="${gy.toFixed(1)}" x2="${W-padR}" y2="${gy.toFixed(1)}" stroke="#202630" stroke-width="1" stroke-dasharray="2 6"/>`;
-    grid += `<text x="4" y="${(gy+3).toFixed(1)}" fill="#59626d" font-size="9" font-family="IBM Plex Mono">${(yMax*(1-g/4)).toFixed(0)}</text>`;
+    grid += `<line x1="${padL}" y1="${gy.toFixed(1)}" x2="${W-padR}" y2="${gy.toFixed(1)}" stroke="${GRID}" stroke-width="1" stroke-dasharray="2 6"/>`;
+    grid += `<text x="4" y="${(gy+3).toFixed(1)}" fill="${LBL}" font-size="9" font-family="IBM Plex Mono">${(yMax*(1-g/4)).toFixed(0)}</text>`;
   }
   const mx = x(A.age_median);
-  grid += `<line x1="${mx.toFixed(1)}" y1="${padT}" x2="${mx.toFixed(1)}" y2="${padT+iH}" stroke="#ffb000" stroke-width="1" stroke-dasharray="3 4" opacity="0.6"/>`;
-  grid += `<text x="${(mx+5).toFixed(1)}" y="${(padT+12)}" fill="#ffb000" font-size="9" font-family="IBM Plex Mono" letter-spacing="1">MEDIAN ${A.age_median}</text>`;
+  grid += `<line x1="${mx.toFixed(1)}" y1="${padT}" x2="${mx.toFixed(1)}" y2="${padT+iH}" stroke="${AMB}" stroke-width="1" stroke-dasharray="3 4" opacity="0.6"/>`;
+  grid += `<text x="${(mx+5).toFixed(1)}" y="${(padT+12)}" fill="${AMB}" font-size="9" font-family="IBM Plex Mono" letter-spacing="1">MEDIAN ${A.age_median}</text>`;
 
   let d="", area="";
   for(let i=0;i<n;i++){ d+=(i===0?"M":"L")+x(i).toFixed(1)+" "+y(vals[i]).toFixed(1)+" "; }
@@ -1102,7 +1219,7 @@ function drawAges(animate){
   g2 += `<path id="lnAge" d="${d.trim()}" fill="none" stroke="${C}" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" style="filter:drop-shadow(0 0 5px ${C}90)"/>`;
   for(let i=0;i<n;i+=2){ g2 += `<circle cx="${x(i).toFixed(1)}" cy="${y(vals[i]).toFixed(1)}" r="2.2" fill="${C}"/>`; }
   const eld = n-1;
-  g2 += `<text x="${x(eld).toFixed(1)}" y="${(y(vals[eld])-10).toFixed(1)}" fill="#46c98b" font-size="10" font-family="IBM Plex Mono" text-anchor="end">the elders</text>`;
+  g2 += `<text x="${x(eld).toFixed(1)}" y="${(y(vals[eld])-10).toFixed(1)}" fill="${cssVar("--green")}" font-size="10" font-family="IBM Plex Mono" text-anchor="end">the elders</text>`;
 
   const defs = `<defs><linearGradient id="gC" x1="0" x2="0" y1="0" y2="1">
     <stop offset="0" stop-color="${C}" stop-opacity="0.25"/><stop offset="1" stop-color="${C}" stop-opacity="0"/>
