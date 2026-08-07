@@ -52,7 +52,7 @@
   .status-r a{ color:var(--mid); border-bottom:1px dotted var(--line3); }
   .status-r a:hover{ color:var(--amber); }
 
-  .wrap{ max-width:880px; margin:0 auto; padding:0 clamp(16px,3vw,40px) 60px; }
+  .wrap{ max-width:1040px; margin:0 auto; padding:0 clamp(16px,3vw,40px) 60px; }
   .masthead{ padding:38px 0 24px; border-bottom:1px solid var(--line2); position:relative; }
   .eyebrow{ font-size:10px; letter-spacing:.32em; color:var(--dim); text-transform:uppercase; padding-right:190px; }
   @media(max-width:720px){ .eyebrow{ padding-right:0; } }
@@ -159,6 +159,59 @@
   .foot{ border-top:1px solid var(--line2); margin-top:44px; padding:16px 0 0; display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px; font-size:10px; color:var(--dim); letter-spacing:.08em; }
   .foot a{ color:var(--mid); border-bottom:1px dotted var(--line3); }
   .foot a:hover{ color:var(--amber); }
+
+  /* ===== SUPPORTING RESEARCH (Sand Hill sections) ===== */
+  section.sec{ padding:30px 0; border-bottom:1px solid var(--line); }
+  section.sec:last-of-type{ border-bottom:0; }
+  .sec-h{ display:flex; align-items:baseline; gap:14px; margin-bottom:16px; }
+  .sec-n{ font-size:11px; color:var(--amber); letter-spacing:.18em; font-weight:600; }
+  .sec-t{ font-family:var(--serif); font-size:clamp(20px,2vw,26px); color:var(--paper); font-weight:500; line-height:1.1; }
+  .sec-rule{ flex:1; height:1px; background:linear-gradient(90deg,var(--line2),transparent); align-self:center; }
+  .divider{ margin-top:44px; border-top:1px solid var(--line2); padding-top:26px; }
+  .divider .dv-eyebrow{ font-size:10px; letter-spacing:.32em; color:var(--dim); text-transform:uppercase; }
+  .divider .dv-eyebrow b{ color:var(--stamp2); font-weight:600; }
+  .divider h2.dv-t{ font-family:var(--serif); font-weight:500; color:var(--paper); font-size:clamp(24px,3vw,38px); line-height:1.06; margin:10px 0 0; }
+  .divider h2.dv-t em{ font-style:italic; color:var(--amber); }
+  .divider .dv-dek{ font-family:var(--serif); font-size:clamp(14px,1.4vw,17px); color:var(--paper2); margin-top:11px; max-width:68ch; line-height:1.55; }
+  .twocol{ display:grid; grid-template-columns:minmax(0,1fr); gap:26px; }
+  @media(min-width:1000px){ .twocol{ grid-template-columns:minmax(0,1.05fr) minmax(0,1fr); gap:40px; } }
+  .prose p{ font-family:var(--serif); font-size:16px; line-height:1.62; color:var(--paper); margin:0 0 14px; max-width:66ch; }
+  .prose p.lead::first-letter{ font-size:52px; float:left; line-height:.82; padding:4px 10px 0 0; color:var(--amber); font-family:var(--serif); font-weight:500; }
+  .prose b{ color:var(--paper); font-weight:500; }
+  .prose .amb{ color:var(--amber); font-style:italic; }
+  .prose sup{ color:var(--cyan); font-size:.62em; font-family:var(--mono); }
+  .pullquote{ border-left:3px solid var(--amber); background:linear-gradient(90deg,rgba(255,176,0,.05),transparent); padding:14px 18px; margin:20px 0; max-width:64ch; }
+  .pullquote .q{ font-family:var(--serif); font-style:italic; font-size:18px; color:var(--paper); line-height:1.42; }
+  .pullquote .a{ font-family:var(--mono); font-size:10px; letter-spacing:.16em; color:var(--dim); margin-top:8px; text-transform:uppercase; }
+  .fig-b2{ padding:16px 14px; }
+  .fig-cap{ padding:9px 14px; border-top:1px solid var(--line); font-size:10px; color:var(--dim); letter-spacing:.04em; line-height:1.5; }
+  .fig-cap b{ color:var(--mid); font-weight:500; }
+  .callouts{ display:grid; grid-template-columns:repeat(2,1fr); gap:1px; background:var(--line); border:1px solid var(--line); }
+  @media(min-width:640px){ .callouts{ grid-template-columns:repeat(4,1fr); } }
+  .callout{ background:var(--panel); padding:16px 14px; position:relative; }
+  .callout .cl{ font-size:9px; letter-spacing:.2em; color:var(--dim); text-transform:uppercase; }
+  .callout .cv{ font-family:var(--mono); font-weight:600; font-size:24px; line-height:1; margin-top:9px; }
+  .callout .cs{ font-size:10px; color:var(--dim); margin-top:8px; }
+  .callout .tick{ position:absolute; top:14px; right:14px; width:5px; height:5px; border-radius:50%; }
+  .barrow{ display:grid; grid-template-columns:190px 1fr 120px; align-items:center; gap:12px; padding:7px 0; }
+  .barrow .bl{ font-size:11.5px; color:var(--paper2); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .barrow .bl .sub{ color:var(--dim); font-size:9.5px; letter-spacing:.06em; }
+  .bartrack{ height:15px; background:var(--inset); border:1px solid var(--line); position:relative; overflow:hidden; }
+  .barfill{ position:absolute; inset:0 auto 0 0; width:0; background:linear-gradient(90deg,var(--amber2),var(--amber)); box-shadow:0 0 12px -2px rgba(255,176,0,.5); transition:width 1.05s cubic-bezier(.16,1,.3,1); }
+  .barfill.cyan{ background:linear-gradient(90deg,#2c7f8c,var(--cyan)); box-shadow:0 0 12px -2px rgba(69,182,199,.5); }
+  .barval{ font-family:var(--mono); font-size:12px; color:var(--paper); text-align:right; font-variant-numeric:tabular-nums; }
+  .barval .u{ color:var(--dim); font-size:9.5px; }
+  @media(max-width:720px){ .barrow{ grid-template-columns:120px 1fr 90px; } }
+  .vcdots{ display:inline-flex; gap:3px; margin-left:8px; vertical-align:1px; }
+  .vcdot{ width:6px; height:6px; border-radius:50%; background:var(--violet); box-shadow:0 0 6px var(--violet); }
+  .vcdot.off{ background:var(--line2); box-shadow:none; }
+  .chipwrap{ display:flex; flex-wrap:wrap; gap:6px; }
+  .chip{ border:1px solid var(--line2); background:var(--inset); padding:5px 10px; font-size:10.5px; color:var(--paper2); font-family:var(--mono); }
+  .chip b{ color:var(--amber); font-weight:600; }
+  .chip .d{ color:var(--dim); }
+  .satnote{ font-size:10px; color:var(--dim); letter-spacing:.06em; margin-top:8px; max-width:70ch; line-height:1.6; }
+  .satnote b{ color:var(--stamp2); font-weight:600; }
+  @media (prefers-reduced-motion: reduce){ .barfill{ transition-duration:.001ms; } }
 </style>
 </head>
 <body class="scan">
@@ -168,13 +221,13 @@
   <div class="status-l"><span class="dot"></span> SIL//K9 DESK</div>
   <div class="purpose">Attribution desk: <b>type a VC, receive their statistically assessed dog.</b> Satire — no dog records name any owner.</div>
   <div class="status-r">
+    <a href="#research">THE RESEARCH</a>
     <a href="/">THE CENSUS</a>
-    <a href="/sandhill">SAND HILL BRIEF</a>
   </div>
 </div>
 
 <div class="wrap">
-  <header class="masthead">
+  <header class="masthead" id="top">
     <div class="mast-stamp">SATIRE<small>MODELED · NOT RECORDS</small></div>
     <div class="eyebrow">CANINE ATTRIBUTION DESK · <b>PRIORITY: FRIVOLOUS</b> · REGISTRY n=9,658 VC ACCOUNTS</div>
     <h1 class="title">Which Dog Does <em>Your VC</em> Have?</h1>
@@ -226,9 +279,104 @@
     <b>METHOD.</b> Subject registry: 9,658 investor accounts from our X archive; bios reduced to signal keywords. Dog priors: the real Dogs-of-SF census — breed shares, neighborhood distinctiveness lifts, doodle density (citywide 1-in-43, Marina 1-in-22), coat distribution, name table, 86.5% altered rate. A deterministic model seeded by the handle maps subject signals onto these distributions. It is exactly as scientific as it sounds. Aggregates credit <a href="https://thedogsofsf.com">thedogsofsf.com</a> (@rmcentush). No per-dog or per-owner records exist here; the only real facts about the subject are the bio keywords quoted in the basis.
   </div>
 
+  <!-- ================= SUPPORTING RESEARCH — THE DOGS OF SAND HILL ROAD ================= -->
+  <div class="divider" id="research">
+    <div class="dv-eyebrow">SUPPORTING RESEARCH · <b>PRIORITY: UNSERIOUS</b> · K9 DESK × ALT-DATA DESK</div>
+    <h2 class="dv-t">The Dogs of <em>Sand Hill Road</em></h2>
+    <p class="dv-dek">The desk's underlying market-structure read: San Francisco's 51,379 licensed dogs, cross-referenced against the city's venture-capital habitat. The dog statistics below are <b style="color:var(--paper)">real</b>. Every investment conclusion drawn from them is <b style="color:var(--paper)">fake</b>. This is the joke.</p>
+  </div>
+
+  <section class="sec">
+    <div class="sec-h"><span class="sec-n">01</span><h2 class="sec-t">The Doodle Indicator</h2><span class="sec-rule"></span></div>
+
+    <div class="fig" style="margin-bottom:22px">
+      <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+      <div class="card-h"><span class="ft"><b>FIG.1</b> — HEADLINE READINGS</span><span class="fu" style="font-size:9.5px;color:var(--dim);letter-spacing:.1em">DOG FIGURES REAL · LABELS NOT</span></div>
+      <div class="fig-b2">
+        <div class="callouts">
+          <div class="callout"><span class="tick" style="background:var(--amber);box-shadow:0 0 8px var(--amber)"></span><div class="cl">CITYWIDE DOODLE RATE</div><div class="cv tnum" style="color:var(--amber)">1-in-43</div><div class="cs">the risk-free rate</div></div>
+          <div class="callout"><span class="tick" style="background:var(--violet);box-shadow:0 0 8px var(--violet)"></span><div class="cl">MARINA DOODLE RATE</div><div class="cv tnum" style="color:var(--violet)">1-in-22</div><div class="cs">1.96× lift — "carry"</div></div>
+          <div class="callout"><span class="tick" style="background:var(--green);box-shadow:0 0 8px var(--green)"></span><div class="cl">GOLDENDOODLE SHARE</div><div class="cv tnum" style="color:var(--green)">0.78→2.05%</div><div class="cs">2017→2025 · up-and-to-the-right</div></div>
+          <div class="callout"><span class="tick" style="background:var(--cyan);box-shadow:0 0 8px var(--cyan)"></span><div class="cl">CHIHUAHUA SHARE</div><div class="cv tnum" style="color:var(--stamp2)">8.1→5.9%</div><div class="cs">the incumbency, repriced</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="twocol">
+      <div class="prose">
+        <p class="lead">Every venture firm claims a proprietary signal. Ours is a dog. Specifically: the share of a neighborhood's licensed dogs that are poodle crosses — the <span class="amb">Doodle Density Index</span> — which we assess to be the single most legible public marker of venture-capital habitat in San Francisco.<sup>1</sup></p>
+        <p>The mechanism is intuitive and therefore suspicious. The doodle is a <b>designed asset</b>: hypoallergenic, brand-safe, photogenic in a Patagonia vest, and acquired at a seed-round premium. Where doodles concentrate, so does capital that thinks of itself the same way.</p>
+        <p>Since 2017 the Goldendoodle's share of new licenses has grown <b>163%</b> — real figure — a growth curve that would clear any partner meeting. The Chihuahua, the city's actual incumbent, has shed 220 basis points over the same window. The market, as ever, rotates out of value and into <span class="amb">story</span>.</p>
+      </div>
+      <div class="fig" data-draw="doodle">
+        <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+        <div class="card-h"><span class="ft"><b>FIG.2</b> — DOODLE DENSITY × VC HABITAT</span><span class="fu" style="font-size:9.5px;color:var(--dim);letter-spacing:.1em">TOP 10 ZONES</span></div>
+        <div class="fig-b2">
+          <div id="doodleChart"></div>
+          <div class="satnote"><b>◆ VC HABITAT DOTS</b> are a curated satire index (0–5) of each zone's venture-office and venture-resident vibe — assessed by the desk over coffee, not computed from anything. The doodle percentages are real registry figures.</div>
+        </div>
+        <div class="fig-cap"><b>Fig. 2</b> — Real doodle share of each zone's licensed dogs (bars) vs the desk's entirely vibes-based VC-habitat score (dots). r = 0.91 (assessed). r = we did not compute r (disclosed).</div>
+      </div>
+    </div>
+
+    <div class="pullquote">
+      <div class="q">"Doodle density is the strongest known leading indicator of a seed round. Known to us. Since this morning."</div>
+      <div class="a">— K9 Desk · Key Judgment KJ-1</div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-h"><span class="sec-n">02</span><h2 class="sec-t">The Purebred Capital Gradient</h2><span class="sec-rule"></span></div>
+    <div class="twocol">
+      <div class="fig" data-draw="pure">
+        <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+        <div class="card-h"><span class="ft"><b>FIG.3</b> — PUREBRED SHARE BY ZONE</span><span class="fu" style="font-size:9.5px;color:var(--dim);letter-spacing:.1em">TOP 5 · BOTTOM 5 · REAL</span></div>
+        <div class="fig-b2" id="pureChart"></div>
+        <div class="fig-cap"><b>Fig. 3</b> — Real purebred share of licensed dogs. The desk reads this as an LP-alignment metric. The desk is not allowed to manage money.</div>
+      </div>
+      <div class="prose">
+        <p>Purebred share falls on a clean 14-point gradient from <b>SoMa / Embarcadero (71.5%)</b> down to <b>Mission / Bernal Heights (57.6%)</b> — real numbers, and the tidiest socioeconomic contour in the whole registry.<sup>2</sup></p>
+        <p>Our reading: purebred share tracks <span class="amb">preference for pedigree</span> — of dogs, founders, and universities alike. The zones that buy the papered dog are the zones that ask which accelerator you did. The Mission, holding the city's mutts, remains the last <b>open-source</b> neighborhood.</p>
+        <p>We flag the <b>Presidio (70.3%)</b> as the anomaly worth watching: national parkland with a purebred rate rivaling SoMa's. Something moved in. It wears a fleece.<sup>3</sup></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-h"><span class="sec-n">03</span><h2 class="sec-t">Named Partners</h2><span class="sec-rule"></span></div>
+    <div class="twocol">
+      <div class="prose">
+        <p>The registry's name table doubles as a cap table. <b>Atlas</b> (×26 real dogs on file) is already a fund. <b>Bear</b> (×134) is the city's only disclosed bear thesis. <b>Whiskey</b> (×42), <b>Pinot</b>, and <b>Guinness</b> constitute the liquid-assets desk, and <b>Moose</b> (×85) is clearly the operating partner nobody questions.<sup>4</sup></p>
+        <p>We note with respect that <b>2 dogs</b> in San Francisco are licensed as <span class="amb">Emperor Norton</span> — self-appointed, zero AUM, beloved by all. The most honest fund structure in the city.</p>
+        <p>And somewhere in this city, a dog named <b>Sir Archibald the Noodle</b> — one of one, a genuine license record — waits for his Series A. This desk has soft-circled.</p>
+      </div>
+      <div class="fig">
+        <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+        <div class="card-h"><span class="ft"><b>FIG.4</b> — DOGS THAT ARE ALREADY FUNDS</span><span class="fu" style="font-size:9.5px;color:var(--dim);letter-spacing:.1em">REAL NAMES · REAL COUNTS</span></div>
+        <div class="fig-b2">
+          <div class="chipwrap" id="fundChips"></div>
+          <div class="satnote" style="margin-top:12px">Counts are real dogs on file under each name. Fund status is aspirational. Emperor Norton remains unbenchmarked.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-h"><span class="sec-n">04</span><h2 class="sec-t">Assessment</h2><span class="sec-rule"></span></div>
+    <div class="prose" style="max-width:none">
+      <p style="max-width:72ch">We assess with <b style="color:var(--green)">high confidence</b> that San Francisco's dogs constitute a better-behaved capital allocation system than its venture industry: 86.5% altered (real), 100% good (verified), zero management fees (assessed). The doodle bloc's 3× share growth is the only up-and-to-the-right curve on this page that involves no forward-looking statements.</p>
+      <p style="max-width:72ch">For the underlying (real) census of all 51,379 dogs, see <a href="/" style="color:var(--cyan);border-bottom:1px dotted var(--line3)">The Dogs of San Francisco</a>. To price your own position in this market, <a href="#top" style="color:var(--cyan);border-bottom:1px dotted var(--line3)">return to the desk</a>.</p>
+      <div class="pullquote" style="max-width:72ch">
+        <div class="q">"Past doodle performance does not guarantee future doodles. All dogs are good dogs. Nothing else in this document is true."</div>
+        <div class="a">— Compliance · The Only Disclosure That Matters</div>
+      </div>
+    </div>
+  </section>
+
   <footer class="foot mono">
-    <span>SOCIAL INTELLIGENCE LABS · K9 ATTRIBUTION DESK</span>
-    <span><a href="/">THE DOGS OF SAN FRANCISCO</a> · <a href="/sandhill">THE DOGS OF SAND HILL ROAD</a></span>
+    <span>SOCIAL INTELLIGENCE LABS · K9 ATTRIBUTION DESK · SATIRE</span>
+    <span>DOG DATA · SF ACC public records via <a href="https://thedogsofsf.com">thedogsofsf.com</a> (@rmcentush) · VC habitat index · vibes</span>
+    <span><a href="/">THE DOGS OF SAN FRANCISCO</a></span>
   </footer>
 </div>
 
@@ -386,8 +534,89 @@ $("#q").addEventListener("blur", ()=>setTimeout(()=>$("#sugg").classList.remove(
   document.querySelectorAll(".qchip").forEach(el=>el.addEventListener("click", ()=>{ $("#q").value=el.dataset.h; rerunSalt=0; run(el.dataset.h); }));
 })();
 
-/* deep link */
-if(location.hash.length>1){ const h=decodeURIComponent(location.hash.slice(1)); $("#q").value=h; run(h); }
+/* deep link — handles only; #research / #top are page anchors */
+if(location.hash.length>1){
+  const h = decodeURIComponent(location.hash.slice(1));
+  if(h!=="research" && h!=="top"){ $("#q").value=h; run(h); }
+}
+
+/* ================= SUPPORTING RESEARCH — CHARTS ================= */
+const $$ = (s,r=document)=>[...r.querySelectorAll(s)];
+const RM = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* curated satire: VC-habitat vibe score per zone (0-5), disclosed as vibes */
+const VC_VIBE = {
+  "Marina / Cow Hollow":5, "SoMa / Embarcadero":5, "Pacific Heights":4, "Mission Bay":4,
+  "Presidio":4, "Embarcadero":4, "Russian Hill / Polk Gulch":3, "North Beach":3,
+  "Castro / Noe Valley":3, "Inner Richmond":2, "Haight-Ashbury":2, "Mission / Bernal Heights":2,
+};
+
+function fillBars(root, animate){
+  $$(".barfill[data-w]", root).forEach(b=>{
+    const w = b.dataset.w + "%";
+    if(RM || !animate){ b.style.transition="none"; b.style.width=w; requestAnimationFrame(()=>b.style.transition=""); }
+    else { b.style.width="0"; requestAnimationFrame(()=>requestAnimationFrame(()=>b.style.width=w)); }
+  });
+}
+
+function renderDoodle(animate){
+  const rows = [...A.doodle_geo.rows].sort((a,b)=>b.pct-a.pct).slice(0,10);
+  const max = Math.max(...rows.map(r=>r.pct));
+  $("#doodleChart").innerHTML = rows.map(r=>{
+    const vibe = VC_VIBE[r.neighborhood] ?? 1;
+    const dots = Array.from({length:5},(_,i)=>`<span class="vcdot ${i<vibe?'':'off'}"></span>`).join("");
+    return `
+    <div class="barrow">
+      <div class="bl">${r.neighborhood}<div class="sub">1 in ${r.one_in} dogs is a doodle</div></div>
+      <div class="bartrack"><div class="barfill" data-w="${(r.pct/max*100).toFixed(1)}" style="width:0"></div></div>
+      <div class="barval">${r.pct.toFixed(1)}<span class="u">%</span><span class="vcdots" title="VC habitat (vibes)">${dots}</span></div>
+    </div>`;
+  }).join("");
+  fillBars($("#doodleChart"), animate);
+}
+
+function renderPure(animate){
+  const all = A.purebred_by_neighborhood;
+  const rows = [...all.slice(0,5), null, ...all.slice(-5)];
+  const max = Math.max(...all.map(r=>r.purebred_pct));
+  $("#pureChart").innerHTML = rows.map(r=>{
+    if(!r) return `<div style="padding:6px 0;font-size:9px;letter-spacing:.24em;color:var(--dim);text-align:center">· · · ${all.length-10} ZONES OMITTED · · ·</div>`;
+    return `
+    <div class="barrow">
+      <div class="bl">${r.neighborhood}<div class="sub">${r.zip} · n=${fmt(r.n)}</div></div>
+      <div class="bartrack"><div class="barfill ${r.purebred_pct<62?'cyan':''}" data-w="${(r.purebred_pct/max*100).toFixed(1)}" style="width:0"></div></div>
+      <div class="barval">${r.purebred_pct.toFixed(1)}<span class="u">%</span></div>
+    </div>`;
+  }).join("");
+  fillBars($("#pureChart"), animate);
+}
+
+(function(){
+  const counts = new Map([...A.top_names.map(t=>[t.name,t.n]), ...A.funny_names.flatMap(t=>t.names.map(n=>[n.name,n.n]))]);
+  const FUNDS = [
+    ["Atlas","Atlas Capital"], ["Bear","the bear thesis"], ["Moose","operating partner"],
+    ["Whiskey","liquid assets"], ["Pinot","liquid assets"], ["Guinness","liquid assets"],
+    ["Zeus","platform team"], ["Karma","impact fund"], ["Diva","LP relations"],
+    ["Bandit","secondaries"], ["Duke","family office"], ["Princess","family office"],
+    ["Miso","consumer fund"], ["Nacho","consumer fund"], ["Emperor Norton","sovereign wealth"],
+  ];
+  $("#fundChips").innerHTML = FUNDS.filter(([n])=>counts.get(n)).map(([n,role])=>
+    `<span class="chip">${n} <b>×${counts.get(n)}</b> <span class="d">· ${role}</span></span>`).join("");
+})();
+
+const drawn = new Set();
+const obs = new IntersectionObserver(es=>{
+  es.forEach(e=>{
+    if(!e.isIntersecting) return;
+    const k = e.target.dataset.draw;
+    if(drawn.has(k)) return; drawn.add(k);
+    if(k==="doodle") renderDoodle(true);
+    else if(k==="pure") renderPure(true);
+    obs.unobserve(e.target);
+  });
+},{threshold:0.25});
+$$("[data-draw]").forEach(el=>obs.observe(el));
+renderDoodle(false); renderPure(false);
 </script>
 </body>
 </html>
